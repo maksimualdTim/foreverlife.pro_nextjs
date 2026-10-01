@@ -37,9 +37,7 @@ export function TreeLoading() {
         >
           <TreeSkeleton />
 
-          <span className="sr-only">
-            Загрузка бинарного дерева...
-          </span>
+          <span className="sr-only">Загрузка бинарного дерева...</span>
         </div>
       </div>
     </section>
@@ -165,42 +163,21 @@ function TreeSkeleton() {
       />
 
       {/* Root */}
-      <SkeletonNode
-        x={600}
-        y={110}
-      />
+      <SkeletonNode x={600} y={110} />
 
       {/* Level 2 */}
-      <SkeletonNode
-        x={350}
-        y={340}
-      />
+      <SkeletonNode x={350} y={340} />
 
-      <SkeletonNode
-        x={850}
-        y={340}
-      />
+      <SkeletonNode x={850} y={340} />
 
       {/* Level 3 */}
-      <SkeletonNode
-        x={220}
-        y={570}
-      />
+      <SkeletonNode x={220} y={570} />
 
-      <SkeletonNode
-        x={480}
-        y={570}
-      />
+      <SkeletonNode x={480} y={570} />
 
-      <SkeletonNode
-        x={720}
-        y={570}
-      />
+      <SkeletonNode x={720} y={570} />
 
-      <SkeletonNode
-        x={980}
-        y={570}
-      />
+      <SkeletonNode x={980} y={570} />
     </svg>
   );
 }
@@ -210,16 +187,6 @@ type SkeletonNodeProps = {
   y: number;
 };
 
-function SkeletonNode({
-  x,
-  y,
-}: SkeletonNodeProps) {
-  return (
-    <circle
-      cx={x}
-      cy={y}
-      r="30"
-      fill="var(--color-brand-action-soft)"
-    />
-  );
+function SkeletonNode({ x, y }: SkeletonNodeProps) {
+  return <circle cx={x} cy={y} r="30" fill="var(--color-brand-action-soft)" />;
 }

@@ -124,7 +124,9 @@ export function PartnerDetailsModal({
                   icon={Network}
                   label="Спонсор ID"
                   value={
-                    partner.sponsorPublicId !== null ? String(partner.sponsorPublicId) : '—'
+                    partner.sponsorPublicId !== null
+                      ? String(partner.sponsorPublicId)
+                      : '—'
                   }
                 />
 

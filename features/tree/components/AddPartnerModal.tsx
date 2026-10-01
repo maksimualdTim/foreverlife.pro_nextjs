@@ -121,7 +121,10 @@ export function AddPartnerModal({
             </Modal.Header>
 
             <Modal.Body className="px-6 py-5">
-              <PlacementInfo parentPublicId={target.parentPublicId} sideLabel={sideLabel} />
+              <PlacementInfo
+                parentPublicId={target.parentPublicId}
+                sideLabel={sideLabel}
+              />
 
               <Separator className="my-5" />
 

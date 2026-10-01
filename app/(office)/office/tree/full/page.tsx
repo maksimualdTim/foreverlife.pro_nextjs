@@ -11,5 +11,5 @@ export default async function TreePage() {
     return <TreeNotPlaced />;
   }
 
-  return <BinaryTree currentUserPublicId='RN10AB01'/>;
+  return <BinaryTree currentUserPublicId="RN10AB01" />;
 }

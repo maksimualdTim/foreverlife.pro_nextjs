@@ -7,7 +7,7 @@ import type {
 
 export function createEmptyTreeSlot(
   parentPublicId: string,
-  side: TreeSide,
+  side: TreeSide
 ): EmptyTreeSlot {
   return {
     type: 'empty',
@@ -18,7 +18,7 @@ export function createEmptyTreeSlot(
 
 export function createPlacedPartnerNode(
   partner: TreeSearchResult,
-  parentPublicId: string,
+  parentPublicId: string
 ): PartnerTreeNode {
   return {
     publicId: partner.publicId,
@@ -45,14 +45,8 @@ export function createPlacedPartnerNode(
     isExpanded: true,
 
     children: [
-      createEmptyTreeSlot(
-        partner.publicId,
-        'left',
-      ),
-      createEmptyTreeSlot(
-        partner.publicId,
-        'right',
-      ),
+      createEmptyTreeSlot(partner.publicId, 'left'),
+      createEmptyTreeSlot(partner.publicId, 'right'),
     ],
   };
 }

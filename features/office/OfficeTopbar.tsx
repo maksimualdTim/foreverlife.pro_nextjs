@@ -4,15 +4,16 @@ import { type Key, useState } from 'react';
 
 import { useRouter } from 'next/navigation';
 
-import { Avatar, Dropdown, Label, Separator } from '@heroui/react';
+import { Dropdown, Label, Separator } from '@heroui/react';
 
 import {
+  Check,
   ChevronDown,
+  Copy,
   LogOut,
+  Menu,
   Settings,
   WalletCards,
-  Copy,
-  Check,
 } from 'lucide-react';
 
 export type OfficeUser = {
@@ -27,6 +28,7 @@ export type OfficeUser = {
 type OfficeTopbarProps = {
   user: OfficeUser;
   onLogout?: () => void | Promise<void>;
+  onMenuOpen: () => void;
 };
 
 function formatBalance(balance?: number | null): string {
@@ -37,18 +39,15 @@ function formatBalance(balance?: number | null): string {
   return `${balance.toLocaleString('ru-RU')} у.е.`;
 }
 
-function getInitials(user: OfficeUser): string {
-  const firstNameInitial = user.firstName.trim().charAt(0);
-
-  const lastNameInitial = user.lastName.trim().charAt(0);
-
-  return `${firstNameInitial}${lastNameInitial}`.toUpperCase();
-}
-
-export function OfficeTopbar({ user, onLogout }: OfficeTopbarProps) {
+export function OfficeTopbar({
+  user,
+  onLogout,
+  onMenuOpen,
+}: OfficeTopbarProps) {
   const router = useRouter();
 
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
+
   const [isIdCopied, setIsIdCopied] = useState(false);
 
   const fullName = `${user.firstName} ${user.lastName}`.trim();
@@ -87,14 +86,56 @@ export function OfficeTopbar({ user, onLogout }: OfficeTopbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-30 h-[88px] border-b border-default-200 bg-background">
-      <div className="flex h-full items-center justify-end px-5 lg:px-8">
+    <header
+      className="
+        sticky top-0 z-30
+        h-[88px]
+        border-b border-default-200
+        bg-background
+      "
+    >
+      <div
+        className="
+          flex h-full
+          items-center
+          justify-between
+          gap-3
+          px-4
+          sm:px-5
+          lg:justify-end
+          lg:px-8
+        "
+      >
+        {/* Mobile menu */}
+        <button
+          type="button"
+          aria-label="Открыть меню"
+          onClick={onMenuOpen}
+          className="
+            inline-flex size-11
+            shrink-0
+            items-center justify-center
+            rounded-xl
+            text-brand-action
+            transition-colors duration-200
+            hover:bg-brand-action-soft
+            focus-visible:outline-none
+            focus-visible:ring-2
+            focus-visible:ring-brand-action
+            lg:hidden
+          "
+        >
+          <Menu size={23} strokeWidth={1.8} />
+        </button>
+
+        {/* User dropdown */}
         <Dropdown isOpen={isUserMenuOpen} onOpenChange={setIsUserMenuOpen}>
           <Dropdown.Trigger
             className={[
-              'flex items-center gap-3 rounded-xl px-2 py-2',
+              'flex min-w-0 items-center gap-2',
+              'rounded-xl px-2 py-2',
               'outline-none',
-              'transition-colors duration-200 ease-out',
+              'transition-colors duration-200',
 
               isUserMenuOpen
                 ? 'bg-brand-action-soft'
@@ -104,18 +145,25 @@ export function OfficeTopbar({ user, onLogout }: OfficeTopbarProps) {
               'focus-visible:ring-brand-action',
             ].join(' ')}
           >
-            <Avatar size="md" className="bg-brand-action-soft">
-              {user.avatarUrl && (
-                <Avatar.Image src={user.avatarUrl} alt={fullName} />
-              )}
+            <OfficeUserAvatar />
 
-              <Avatar.Fallback className="font-semibold text-brand-action">
-                {getInitials(user)}
-              </Avatar.Fallback>
-            </Avatar>
-
-            <span className="hidden max-w-[220px] text-left sm:block">
-              <span className="block truncate text-sm font-semibold text-default-800">
+            {/* Do not hide on mobile */}
+            <span
+              className="
+                min-w-0
+                max-w-[150px]
+                text-left
+                sm:max-w-[220px]
+              "
+            >
+              <span
+                className="
+                  block truncate
+                  text-sm
+                  font-semibold
+                  text-default-800
+                "
+              >
                 {fullName}
               </span>
             </span>
@@ -124,8 +172,8 @@ export function OfficeTopbar({ user, onLogout }: OfficeTopbarProps) {
               size={17}
               strokeWidth={1.8}
               className={[
-                'text-default-500',
-                'transition-transform duration-200 ease-out',
+                'shrink-0 text-default-500',
+                'transition-transform duration-200',
                 isUserMenuOpen ? 'rotate-180' : 'rotate-0',
               ].join(' ')}
             />
@@ -134,19 +182,26 @@ export function OfficeTopbar({ user, onLogout }: OfficeTopbarProps) {
           <Dropdown.Popover
             placement="bottom end"
             className="
-    min-w-[280px]
-    rounded-2xl
-    border border-default-200
-    bg-background
-    p-2
-    shadow-lg
-  "
+              min-w-[280px]
+              rounded-2xl
+              border border-default-200
+              bg-background
+              p-2
+              shadow-lg
+            "
           >
+            {/* Not a Dropdown.Item intentionally */}
             <div className="px-2 py-2">
               <div className="font-semibold text-default-800">{fullName}</div>
 
               {user.publicId && (
-                <div className="mt-1 flex items-center gap-1.5 text-xs text-default-500">
+                <div
+                  className="
+                    mt-1
+                    flex items-center gap-1.5
+                    text-xs text-default-500
+                  "
+                >
                   <span>ID: {user.publicId}</span>
 
                   <button
@@ -159,16 +214,17 @@ export function OfficeTopbar({ user, onLogout }: OfficeTopbarProps) {
                       void handleCopyPublicId();
                     }}
                     className="
-            inline-flex size-6 items-center justify-center
-            rounded-md
-            text-default-400
-            transition-colors duration-150
-            hover:bg-brand-action-soft
-            hover:text-brand-action
-            focus-visible:outline-none
-            focus-visible:ring-2
-            focus-visible:ring-brand-action
-          "
+                      inline-flex size-6
+                      items-center justify-center
+                      rounded-md
+                      text-default-400
+                      transition-colors duration-150
+                      hover:bg-brand-action-soft
+                      hover:text-brand-action
+                      focus-visible:outline-none
+                      focus-visible:ring-2
+                      focus-visible:ring-brand-action
+                    "
                   >
                     {isIdCopied ? (
                       <Check
@@ -202,14 +258,19 @@ export function OfficeTopbar({ user, onLogout }: OfficeTopbarProps) {
                 id="balance"
                 textValue="Баланс"
                 className="
-        transition-colors
-        duration-150
-        hover:bg-brand-action-soft
-      "
+                  transition-colors duration-150
+                  hover:bg-brand-action-soft
+                "
               >
                 <WalletCards size={19} strokeWidth={1.8} />
 
-                <Label className="flex min-w-0 flex-1 items-center justify-between gap-4">
+                <Label
+                  className="
+                    flex min-w-0 flex-1
+                    items-center
+                    justify-between gap-4
+                  "
+                >
                   <span>Баланс</span>
 
                   <span className="font-semibold">
@@ -222,10 +283,9 @@ export function OfficeTopbar({ user, onLogout }: OfficeTopbarProps) {
                 id="settings"
                 textValue="Настройки"
                 className="
-        transition-colors
-        duration-150
-        hover:bg-brand-action-soft
-      "
+                  transition-colors duration-150
+                  hover:bg-brand-action-soft
+                "
               >
                 <Settings size={19} strokeWidth={1.8} />
 
@@ -244,5 +304,42 @@ export function OfficeTopbar({ user, onLogout }: OfficeTopbarProps) {
         </Dropdown>
       </div>
     </header>
+  );
+}
+
+function OfficeUserAvatar() {
+  return (
+    <span
+      className="
+        flex size-11
+        shrink-0
+        items-center justify-center
+        rounded-full
+        bg-brand-action-soft
+      "
+    >
+      <svg viewBox="0 0 56 56" width="36" height="36" aria-hidden="true">
+        {/* Head */}
+        <circle
+          cx="28"
+          cy="19"
+          r="9"
+          fill="var(--color-brand-action)"
+          opacity="0.6"
+        />
+
+        {/* Body */}
+        <path
+          d="
+            M 11 47
+            C 12 35, 19 29, 28 29
+            C 37 29, 44 35, 45 47
+            Z
+          "
+          fill="var(--color-brand-action)"
+          opacity="0.6"
+        />
+      </svg>
+    </span>
   );
 }

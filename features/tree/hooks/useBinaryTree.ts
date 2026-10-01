@@ -12,17 +12,17 @@ import { getAvailableTreePartners, getTree } from '../api/tree';
 
 const MOCK_AVAILABLE_PARTNERS: TreeSearchResult[] = [
   {
-    publicId: "20010111",
+    publicId: '20010111',
     firstName: 'Алишер',
     lastName: 'Каримов',
   },
   {
-    publicId: "20010222",
+    publicId: '20010222',
     firstName: 'Мадина',
     lastName: 'Хасанова',
   },
   {
-    publicId: "20010333",
+    publicId: '20010333',
     firstName: 'Дилшод',
     lastName: 'Рахимов',
   },
@@ -30,22 +30,22 @@ const MOCK_AVAILABLE_PARTNERS: TreeSearchResult[] = [
 
 const MOCK_SEARCH_PARTNERS: TreeSearchResult[] = [
   {
-    publicId: "RN10AB01",
+    publicId: 'RN10AB01',
     firstName: 'Рано',
     lastName: 'Хамроева',
   },
   {
-    publicId: "AL20CD02",
+    publicId: 'AL20CD02',
     firstName: 'Алишер',
     lastName: 'Ахмедов',
   },
   {
-    publicId: "MK30EF03",
+    publicId: 'MK30EF03',
     firstName: 'Малика',
     lastName: 'Абдуллаева',
   },
   {
-    publicId: "JK40GH04",
+    publicId: 'JK40GH04',
     firstName: 'Жахонгир',
     lastName: 'Каримов',
   },
@@ -109,9 +109,11 @@ function replaceEmptySlot(
     return {
       ...node,
 
-      leftBranchPublicId: target.side === 'left' ? partner.publicId : node.leftBranchPublicId,
+      leftBranchPublicId:
+        target.side === 'left' ? partner.publicId : node.leftBranchPublicId,
 
-      rightBranchPublicId: target.side === 'right' ? partner.publicId : node.rightBranchPublicId,
+      rightBranchPublicId:
+        target.side === 'right' ? partner.publicId : node.rightBranchPublicId,
 
       children,
     };
@@ -342,7 +344,9 @@ export function useBinaryTree(currentUserPublicId: string) {
 
   const placePartner = useCallback(
     async (target: TreePlacementTarget, partnerPublicId: string) => {
-      const partner = availablePartners.find((item) => item.publicId === partnerPublicId);
+      const partner = availablePartners.find(
+        (item) => item.publicId === partnerPublicId
+      );
 
       if (!partner) {
         return;
@@ -370,7 +374,10 @@ export function useBinaryTree(currentUserPublicId: string) {
           window.setTimeout(resolve, 500);
         });
 
-        const placedPartner = createPlacedPartner(partner, target.parentPublicId);
+        const placedPartner = createPlacedPartner(
+          partner,
+          target.parentPublicId
+        );
 
         setRootNode((current) => {
           if (!current) {
