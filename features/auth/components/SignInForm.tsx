@@ -71,7 +71,7 @@ export default function SignInForm() {
       await login({
         phone: data.phone,
         password: data.password,
-        remember: data.remember
+        remember: data.remember,
       });
 
       const next = searchParams.get('next');
