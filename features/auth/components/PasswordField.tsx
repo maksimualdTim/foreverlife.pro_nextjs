@@ -39,7 +39,7 @@ export default function PasswordField<T extends FieldValues>({
 
   return (
     <TextField isRequired isInvalid={isInvalid} className="w-full">
-    <Label>{label}</Label>
+      <Label>{label}</Label>
 
       <div className="relative">
         <Input

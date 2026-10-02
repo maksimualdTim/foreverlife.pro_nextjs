@@ -9,6 +9,7 @@ import { usePathname } from 'next/navigation';
 import { ChevronDown, X } from 'lucide-react';
 
 import { officeNavigation, type OfficeNavigationItem } from './OfficeUserMenu';
+import { useTranslations } from 'next-intl';
 
 type OfficeSidebarProps = {
   isMobileOpen: boolean;
@@ -42,6 +43,10 @@ function NavigationItem({ item, pathname, onNavigate }: NavigationItemProps) {
 
   const Icon = item.icon;
 
+  const t = useTranslations(
+    'office.navigation',
+  );
+
   if (hasChildren) {
     return (
       <div>
@@ -67,9 +72,9 @@ function NavigationItem({ item, pathname, onNavigate }: NavigationItemProps) {
         >
           <Icon size={20} strokeWidth={1.8} className="shrink-0" />
 
-          <span className="min-w-0 flex-1 truncate">{item.label}</span>
+          <span className="min-w-0 flex-1 truncate">{t(item.labelKey)}</span>
 
-          {item.badge && (
+          {item.badgeKey && (
             <span
               className="
                 rounded-full
@@ -80,7 +85,7 @@ function NavigationItem({ item, pathname, onNavigate }: NavigationItemProps) {
                 text-brand-purple
               "
             >
-              {item.badge}
+              {t(item.badgeKey)}
             </span>
           )}
 
@@ -108,7 +113,7 @@ function NavigationItem({ item, pathname, onNavigate }: NavigationItemProps) {
             <div className="space-y-1 pl-8 pt-1">
               {item.children?.map((child) => (
                 <NavigationChildItem
-                  key={child.href ?? child.label}
+                  key={child.href ?? child.labelKey}
                   item={child}
                   pathname={pathname}
                   onNavigate={onNavigate}
@@ -146,9 +151,9 @@ function NavigationItem({ item, pathname, onNavigate }: NavigationItemProps) {
     >
       <Icon size={20} strokeWidth={1.8} className="shrink-0" />
 
-      <span className="min-w-0 flex-1 truncate">{item.label}</span>
+      <span className="min-w-0 flex-1 truncate">{t(item.labelKey)}</span>
 
-      {item.badge && (
+      {item.badgeKey && (
         <span
           className="
             rounded-full
@@ -159,7 +164,7 @@ function NavigationItem({ item, pathname, onNavigate }: NavigationItemProps) {
             text-brand-purple
           "
         >
-          {item.badge}
+          {t(item.badgeKey)}
         </span>
       )}
     </Link>
@@ -174,6 +179,9 @@ function NavigationChildItem({
   if (!item.href) {
     return null;
   }
+  const t = useTranslations(
+    'office.navigation',
+  );
 
   const active = isItemActive(item, pathname);
 
@@ -196,7 +204,7 @@ function NavigationChildItem({
             ].join(' '),
       ].join(' ')}
     >
-      {item.label}
+      {t(item.labelKey)}
     </Link>
   );
 }
@@ -212,6 +220,9 @@ function SidebarContent({
   mobile?: boolean;
   onClose?: () => void;
 }) {
+  const t = useTranslations(
+    'office.navigation',
+  );
   return (
     <>
       <div
@@ -265,13 +276,13 @@ function SidebarContent({
             text-default-400
           "
         >
-          Меню
+          {t('menu')}
         </div>
 
         <div className="space-y-1">
           {officeNavigation.map((item) => (
             <NavigationItem
-              key={item.href ?? item.label}
+              key={item.href ?? item.labelKey}
               item={item}
               pathname={pathname}
               onNavigate={onNavigate}

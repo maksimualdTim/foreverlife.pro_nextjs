@@ -91,5 +91,24 @@
   "sponsor": "Homiy",
   "sponsorPlaceholder": "Ism, telefon yoki hamkor ID",
   "sponsorNotFound": "Hamkorlar topilmadi",
-  "sponsorClear": "Homiyni o‘zgartirish"
+  "sponsorClear": "Homiyni o‘zgartirish",
+  "office": {
+    "navigation": {
+      "menu": "Menyu",
+      "expectedPayouts": "Kutilayotgan to‘lovlar",
+      "balance": "Balans",
+      "tree": "Daraxt",
+      "structure": "Tuzilma",
+      "partners": "Hamkorlar",
+      "store": "Do‘kon",
+      "status": "Status",
+      "verification": "Tasdiqlash",
+      "withdrawals": "Pul yechib olish arizalari",
+      "foreverPlus": "Forever Plus",
+      "myBonuses": "Mening bonuslarim",
+      "orderHistory": "Buyurtmalar tarixi",
+      "settings": "Sozlamalar",
+      "new": "YANGI"
+    }
+  }
 }

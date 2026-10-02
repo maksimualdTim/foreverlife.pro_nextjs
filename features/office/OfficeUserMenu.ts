@@ -1,4 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
+
 import {
   BadgeDollarSign,
   CircleUserRound,
@@ -13,84 +14,84 @@ import {
 } from 'lucide-react';
 
 export type OfficeNavigationItem = {
-  label: string;
+  labelKey: string;
   href?: string;
   icon: LucideIcon;
-  badge?: string;
+  badgeKey?: string;
   children?: OfficeNavigationItem[];
 };
 
 export const officeNavigation: OfficeNavigationItem[] = [
   {
-    label: 'Ожидаемые выплаты',
+    labelKey: 'expectedPayouts',
     href: '/office',
     icon: BadgeDollarSign,
   },
   {
-    label: 'Баланс',
+    labelKey: 'balance',
     href: '/office/balance',
     icon: WalletCards,
   },
   {
-    label: 'Дерево',
+    labelKey: 'tree',
     icon: Network,
     children: [
       {
-        label: 'Структура',
+        labelKey: 'structure',
         href: '/office/tree',
         icon: Network,
       },
       {
-        label: 'Партнёры',
+        labelKey: 'partners',
         href: '/office/partners',
         icon: CircleUserRound,
       },
     ],
   },
   {
-    label: 'Магазин',
+    labelKey: 'store',
     href: '/office/store',
     icon: Store,
   },
   {
-    label: 'Статус',
+    labelKey: 'status',
     href: '/office/status',
     icon: ClipboardCheck,
   },
   {
-    label: 'Верификация',
+    labelKey: 'verification',
     href: '/office/verification',
     icon: FileClock,
   },
   {
-    label: 'Заявки на вывод средств',
+    labelKey: 'withdrawals',
     href: '/office/withdrawals',
     icon: WalletCards,
   },
   {
-    label: 'Forever Plus',
+    labelKey: 'foreverPlus',
     icon: ShoppingBasket,
-    badge: 'NEW',
+    badgeKey: 'new',
     children: [
       {
-        label: 'Forever Plus',
+        labelKey: 'foreverPlus',
         href: '/office/forever-plus',
         icon: ShoppingBasket,
       },
       {
-        label: 'Мои бонусы',
+        labelKey: 'myBonuses',
         href: '/office/forever-plus/bonuses',
         icon: BadgeDollarSign,
       },
     ],
   },
   {
-    label: 'История заказов',
+    labelKey: 'orderHistory',
     href: '/office/orders',
     icon: History,
   },
   {
-    label: 'Настройки',
+    labelKey: 'settings',
     href: '/office/settings',
     icon: Settings,
   },

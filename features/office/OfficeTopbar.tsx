@@ -15,6 +15,9 @@ import {
   Settings,
   WalletCards,
 } from 'lucide-react';
+import {
+  LanguageSwitcher,
+} from '@/i18n/components/LanguageSwitcher';
 
 export type OfficeUser = {
   firstName: string;
@@ -133,61 +136,76 @@ export function OfficeTopbar({
         >
           <Menu size={23} strokeWidth={1.8} />
         </button>
+        <div
+          className="
+    ml-auto
+    flex min-w-0
+    items-center
+    gap-1
+  "
+        >
+          {/* Desktop language */}
+          <div className="hidden sm:block">
+            <LanguageSwitcher
+              variant="topbar"
+            />
+          </div>
 
-        {/* User dropdown */}
-        <Dropdown isOpen={isUserMenuOpen} onOpenChange={setIsUserMenuOpen}>
-          <Dropdown.Trigger
-            className={[
-              'flex min-w-0 items-center gap-2',
-              'rounded-xl px-2 py-2',
-              'outline-none',
-              'transition-colors duration-200',
+          {/* later here NotificationBell */}
+          {/* User dropdown */}
+          <Dropdown isOpen={isUserMenuOpen} onOpenChange={setIsUserMenuOpen}>
+            <Dropdown.Trigger
+              className={[
+                'flex min-w-0 items-center gap-2',
+                'rounded-xl px-2 py-2',
+                'outline-none',
+                'transition-colors duration-200',
 
-              isUserMenuOpen
-                ? 'bg-brand-action-soft'
-                : 'hover:bg-brand-action-soft/70',
+                isUserMenuOpen
+                  ? 'bg-brand-action-soft'
+                  : 'hover:bg-brand-action-soft/70',
 
-              'focus-visible:ring-2',
-              'focus-visible:ring-brand-action',
-            ].join(' ')}
-          >
-            <OfficeUserAvatar />
+                'focus-visible:ring-2',
+                'focus-visible:ring-brand-action',
+              ].join(' ')}
+            >
+              <OfficeUserAvatar />
 
-            {/* Do not hide on mobile */}
-            <span
-              className="
+              {/* Do not hide on mobile */}
+              <span
+                className="
                 min-w-0
                 max-w-[150px]
                 text-left
                 sm:max-w-[220px]
               "
-            >
-              <span
-                className="
+              >
+                <span
+                  className="
                   block truncate
                   text-sm
                   font-semibold
                   text-default-800
                 "
-              >
-                {fullName}
+                >
+                  {fullName}
+                </span>
               </span>
-            </span>
 
-            <ChevronDown
-              size={17}
-              strokeWidth={1.8}
-              className={[
-                'shrink-0 text-default-500',
-                'transition-transform duration-200',
-                isUserMenuOpen ? 'rotate-180' : 'rotate-0',
-              ].join(' ')}
-            />
-          </Dropdown.Trigger>
+              <ChevronDown
+                size={17}
+                strokeWidth={1.8}
+                className={[
+                  'shrink-0 text-default-500',
+                  'transition-transform duration-200',
+                  isUserMenuOpen ? 'rotate-180' : 'rotate-0',
+                ].join(' ')}
+              />
+            </Dropdown.Trigger>
 
-          <Dropdown.Popover
-            placement="bottom end"
-            className="
+            <Dropdown.Popover
+              placement="bottom end"
+              className="
               min-w-[280px]
               rounded-2xl
               border border-default-200
@@ -195,31 +213,31 @@ export function OfficeTopbar({
               p-2
               shadow-lg
             "
-          >
-            {/* Not a Dropdown.Item intentionally */}
-            <div className="px-2 py-2">
-              <div className="font-semibold text-default-800">{fullName}</div>
+            >
+              {/* Not a Dropdown.Item intentionally */}
+              <div className="px-2 py-2">
+                <div className="font-semibold text-default-800">{fullName}</div>
 
-              {user.publicId && (
-                <div
-                  className="
+                {user.publicId && (
+                  <div
+                    className="
                     mt-1
                     flex items-center gap-1.5
                     text-xs text-default-500
                   "
-                >
-                  <span>ID: {user.publicId}</span>
+                  >
+                    <span>ID: {user.publicId}</span>
 
-                  <button
-                    type="button"
-                    aria-label="Скопировать ID"
-                    title={isIdCopied ? 'Скопировано' : 'Скопировать ID'}
-                    onClick={(event) => {
-                      event.stopPropagation();
+                    <button
+                      type="button"
+                      aria-label="Скопировать ID"
+                      title={isIdCopied ? 'Скопировано' : 'Скопировать ID'}
+                      onClick={(event) => {
+                        event.stopPropagation();
 
-                      void handleCopyPublicId();
-                    }}
-                    className="
+                        void handleCopyPublicId();
+                      }}
+                      className="
                       inline-flex size-6
                       items-center justify-center
                       rounded-md
@@ -231,84 +249,91 @@ export function OfficeTopbar({
                       focus-visible:ring-2
                       focus-visible:ring-brand-action
                     "
-                  >
-                    {isIdCopied ? (
-                      <Check
-                        size={14}
-                        strokeWidth={2}
-                        className="text-brand-teal"
-                      />
-                    ) : (
-                      <Copy size={14} strokeWidth={1.8} />
-                    )}
-                  </button>
-                </div>
-              )}
+                    >
+                      {isIdCopied ? (
+                        <Check
+                          size={14}
+                          strokeWidth={2}
+                          className="text-brand-teal"
+                        />
+                      ) : (
+                        <Copy size={14} strokeWidth={1.8} />
+                      )}
+                    </button>
+                  </div>
+                )}
 
-              {user.phone && (
-                <div className="mt-1 text-xs text-default-500">
-                  {user.phone}
-                </div>
-              )}
-            </div>
+                {user.phone && (
+                  <div className="mt-1 text-xs text-default-500">
+                    {user.phone}
+                  </div>
+                )}
+              </div>
 
-            <Separator />
+              <Separator />
 
-            <Dropdown.Menu
-              aria-label="Меню пользователя"
-              disabledKeys={isLoggingOut ? ['logout'] : []}
-              onAction={(key) => {
-                void handleAction(key);
-              }}
-            >
-              <Dropdown.Item
-                id="balance"
-                textValue="Баланс"
-                className="
+              <Dropdown.Menu
+                aria-label="Меню пользователя"
+                disabledKeys={isLoggingOut ? ['logout'] : []}
+                onAction={(key) => {
+                  void handleAction(key);
+                }}
+              >
+                <Dropdown.Item
+                  id="balance"
+                  textValue="Баланс"
+                  className="
                   transition-colors duration-150
                   hover:bg-brand-action-soft
                 "
-              >
-                <WalletCards size={19} strokeWidth={1.8} />
+                >
+                  <WalletCards size={19} strokeWidth={1.8} />
 
-                <Label
-                  className="
+                  <Label
+                    className="
                     flex min-w-0 flex-1
                     items-center
                     justify-between gap-4
                   "
-                >
-                  <span>Баланс</span>
+                  >
+                    <span>Баланс</span>
 
-                  <span className="font-semibold">
-                    {formatBalance(user.balance)}
-                  </span>
-                </Label>
-              </Dropdown.Item>
+                    <span className="font-semibold">
+                      {formatBalance(user.balance)}
+                    </span>
+                  </Label>
+                </Dropdown.Item>
 
-              <Dropdown.Item
-                id="settings"
-                textValue="Настройки"
-                className="
+                <Dropdown.Item
+                  id="settings"
+                  textValue="Настройки"
+                  className="
                   transition-colors duration-150
                   hover:bg-brand-action-soft
                 "
-              >
-                <Settings size={19} strokeWidth={1.8} />
+                >
+                  <Settings size={19} strokeWidth={1.8} />
 
-                <Label>Настройки</Label>
-              </Dropdown.Item>
+                  <Label>Настройки</Label>
+                </Dropdown.Item>
 
-              <Separator />
+                <div className="sm:hidden">
+                  <LanguageSwitcher
+                    variant="menu"
+                  />
+                </div>
 
-              <Dropdown.Item id="logout" textValue="Выйти" variant="danger">
-                <LogOut size={19} strokeWidth={1.8} />
+                <Separator />
 
-                <Label>{isLoggingOut ? 'Выход...' : 'Выйти'}</Label>
-              </Dropdown.Item>
-            </Dropdown.Menu>
-          </Dropdown.Popover>
-        </Dropdown>
+                <Dropdown.Item id="logout" textValue="Выйти" variant="danger">
+                  <LogOut size={19} strokeWidth={1.8} />
+
+                  <Label>{isLoggingOut ? 'Выход...' : 'Выйти'}</Label>
+                </Dropdown.Item>
+              </Dropdown.Menu>
+            </Dropdown.Popover>
+          </Dropdown>
+        </div>
       </div>
     </header>
   );

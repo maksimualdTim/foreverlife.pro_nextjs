@@ -111,5 +111,24 @@
   "sponsor": "Спонсор",
   "sponsorPlaceholder": "Имя, телефон или ID партнёра",
   "sponsorNotFound": "Партнёры не найдены",
-  "sponsorClear": "Изменить спонсора"
+  "sponsorClear": "Изменить спонсора",
+  "office": {
+    "navigation": {
+      "menu": "Меню",
+      "expectedPayouts": "Ожидаемые выплаты",
+      "balance": "Баланс",
+      "tree": "Дерево",
+      "structure": "Структура",
+      "partners": "Партнёры",
+      "store": "Магазин",
+      "status": "Статус",
+      "verification": "Верификация",
+      "withdrawals": "Заявки на вывод средств",
+      "foreverPlus": "Forever Plus",
+      "myBonuses": "Мои бонусы",
+      "orderHistory": "История заказов",
+      "settings": "Настройки",
+      "new": "NEW"
+    }
+  }
 }

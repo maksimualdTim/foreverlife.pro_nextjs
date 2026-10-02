@@ -90,5 +90,24 @@
   "sponsor": "Демеуші",
   "sponsorPlaceholder": "Аты, телефоны немесе серіктес ID",
   "sponsorNotFound": "Серіктестер табылмады",
-  "sponsorClear": "Демеушіні өзгерту"
+  "sponsorClear": "Демеушіні өзгерту",
+  "office": {
+    "navigation": {
+      "menu": "Мәзір",
+      "expectedPayouts": "Күтілетін төлемдер",
+      "balance": "Баланс",
+      "tree": "Құрылым",
+      "structure": "Құрылым",
+      "partners": "Серіктестер",
+      "store": "Дүкен",
+      "status": "Мәртебе",
+      "verification": "Верификация",
+      "withdrawals": "Қаражат шығару өтінімдері",
+      "foreverPlus": "Forever Plus",
+      "myBonuses": "Менің бонустарым",
+      "orderHistory": "Тапсырыстар тарихы",
+      "settings": "Баптаулар",
+      "new": "ЖАҢА"
+    }
+  }
 }
