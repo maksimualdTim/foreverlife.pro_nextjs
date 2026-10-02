@@ -1,41 +1,20 @@
-import {
-  cookies,
-} from 'next/headers';
+import { cookies } from 'next/headers';
 
-import {
-  getRequestConfig,
-} from 'next-intl/server';
+import { getRequestConfig } from 'next-intl/server';
 
-import {
-  defaultLocale,
-  isLocale,
-  localeCookieName,
-} from './config';
+import { defaultLocale, isLocale, localeCookieName } from './config';
 
-export default getRequestConfig(
-  async () => {
-    const cookieStore =
-      await cookies();
+export default getRequestConfig(async () => {
+  const cookieStore = await cookies();
 
-    const cookieLocale =
-      cookieStore.get(
-        localeCookieName,
-      )?.value;
+  const cookieLocale = cookieStore.get(localeCookieName)?.value;
 
-    const locale =
-      cookieLocale &&
-      isLocale(cookieLocale)
-        ? cookieLocale
-        : defaultLocale;
+  const locale =
+    cookieLocale && isLocale(cookieLocale) ? cookieLocale : defaultLocale;
 
-    return {
-      locale,
+  return {
+    locale,
 
-      messages: (
-        await import(
-          `./messages/${locale}.json`
-        )
-      ).default,
-    };
-  },
-);
+    messages: (await import(`./messages/${locale}.json`)).default,
+  };
+});

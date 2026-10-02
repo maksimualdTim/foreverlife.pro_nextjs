@@ -15,9 +15,8 @@ import {
   Settings,
   WalletCards,
 } from 'lucide-react';
-import {
-  LanguageSwitcher,
-} from '@/i18n/components/LanguageSwitcher';
+import { LanguageSwitcher } from '@/i18n/components/LanguageSwitcher';
+import { NotificationBell } from '../notifications/components/NotificationBell';
 
 export type OfficeUser = {
   firstName: string;
@@ -146,12 +145,10 @@ export function OfficeTopbar({
         >
           {/* Desktop language */}
           <div className="hidden sm:block">
-            <LanguageSwitcher
-              variant="topbar"
-            />
+            <LanguageSwitcher variant="topbar" />
           </div>
 
-          {/* later here NotificationBell */}
+          <NotificationBell />
           {/* User dropdown */}
           <Dropdown isOpen={isUserMenuOpen} onOpenChange={setIsUserMenuOpen}>
             <Dropdown.Trigger
@@ -318,9 +315,7 @@ export function OfficeTopbar({
                 </Dropdown.Item>
 
                 <div className="sm:hidden">
-                  <LanguageSwitcher
-                    variant="menu"
-                  />
+                  <LanguageSwitcher variant="menu" />
                 </div>
 
                 <Separator />

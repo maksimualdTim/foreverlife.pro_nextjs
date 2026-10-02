@@ -1,27 +1,14 @@
 'use client';
 
-import {
-  useTransition,
-} from 'react';
+import { useTransition } from 'react';
 
-import {
-  Check,
-  ChevronDown,
-  Languages,
-} from 'lucide-react';
+import { Check, ChevronDown, Languages } from 'lucide-react';
 
-import {
-  Dropdown,
-  Label,
-} from '@heroui/react';
+import { Dropdown, Label } from '@heroui/react';
 
-import {
-  useLocale,
-} from 'next-intl';
+import { useLocale } from 'next-intl';
 
-import {
-  useRouter,
-} from 'next/navigation';
+import { useRouter } from 'next/navigation';
 
 import {
   defaultLocale,
@@ -31,9 +18,7 @@ import {
 } from '../config';
 
 type LanguageSwitcherProps = {
-  variant?:
-    | 'topbar'
-    | 'menu';
+  variant?: 'topbar' | 'menu';
 };
 
 const languages: Array<{
@@ -61,35 +46,19 @@ const languages: Array<{
 export function LanguageSwitcher({
   variant = 'topbar',
 }: LanguageSwitcherProps) {
-  const router =
-    useRouter();
+  const router = useRouter();
 
-  const localeFromIntl =
-    useLocale();
+  const localeFromIntl = useLocale();
 
-  const [
-    isPending,
-    startTransition,
-  ] = useTransition();
+  const [isPending, startTransition] = useTransition();
 
-  const locale =
-    isLocale(localeFromIntl)
-      ? localeFromIntl
-      : defaultLocale;
+  const locale = isLocale(localeFromIntl) ? localeFromIntl : defaultLocale;
 
   const currentLanguage =
-    languages.find(
-      (language) =>
-        language.code === locale,
-    ) ?? languages[0];
+    languages.find((language) => language.code === locale) ?? languages[0];
 
-  const changeLocale = (
-    nextLocale: Locale,
-  ) => {
-    if (
-      nextLocale === locale ||
-      isPending
-    ) {
+  const changeLocale = (nextLocale: Locale) => {
+    if (nextLocale === locale || isPending) {
       return;
     }
 
@@ -154,8 +123,7 @@ export function LanguageSwitcher({
             `
         }
       >
-        {variant ===
-        'topbar' ? (
+        {variant === 'topbar' ? (
           <>
             <Languages
               size={18}
@@ -165,11 +133,7 @@ export function LanguageSwitcher({
               "
             />
 
-            <span>
-              {
-                currentLanguage.shortLabel
-              }
-            </span>
+            <span>{currentLanguage.shortLabel}</span>
 
             <ChevronDown
               size={15}
@@ -207,9 +171,7 @@ export function LanguageSwitcher({
                 text-default-500
               "
             >
-              {
-                currentLanguage.label
-              }
+              {currentLanguage.label}
             </span>
 
             <ChevronDown
@@ -238,72 +200,50 @@ export function LanguageSwitcher({
         <Dropdown.Menu
           aria-label="Выбор языка"
           selectionMode="single"
-          selectedKeys={
-            new Set([locale])
-          }
+          selectedKeys={new Set([locale])}
           onAction={(key) => {
-            const nextLocale =
-              String(key);
+            const nextLocale = String(key);
 
-            if (
-              !isLocale(
-                nextLocale,
-              )
-            ) {
+            if (!isLocale(nextLocale)) {
               return;
             }
 
-            changeLocale(
-              nextLocale,
-            );
+            changeLocale(nextLocale);
           }}
         >
-          {languages.map(
-            (language) => (
-              <Dropdown.Item
-                key={
-                  language.code
-                }
-                id={
-                  language.code
-                }
-                textValue={
-                  language.label
-                }
-                className="
+          {languages.map((language) => (
+            <Dropdown.Item
+              key={language.code}
+              id={language.code}
+              textValue={language.label}
+              className="
                   rounded-lg
                   transition-colors
                   hover:bg-brand-action-soft
                 "
-              >
-                <Label
-                  className="
+            >
+              <Label
+                className="
                     flex w-full
                     items-center
                     justify-between
                     gap-4
                   "
-                >
-                  <span>
-                    {
-                      language.label
-                    }
-                  </span>
+              >
+                <span>{language.label}</span>
 
-                  {locale ===
-                    language.code && (
-                    <Check
-                      size={17}
-                      strokeWidth={2}
-                      className="
+                {locale === language.code && (
+                  <Check
+                    size={17}
+                    strokeWidth={2}
+                    className="
                         text-brand-action
                       "
-                    />
-                  )}
-                </Label>
-              </Dropdown.Item>
-            ),
-          )}
+                  />
+                )}
+              </Label>
+            </Dropdown.Item>
+          ))}
         </Dropdown.Menu>
       </Dropdown.Popover>
     </Dropdown>

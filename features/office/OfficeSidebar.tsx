@@ -43,9 +43,7 @@ function NavigationItem({ item, pathname, onNavigate }: NavigationItemProps) {
 
   const Icon = item.icon;
 
-  const t = useTranslations(
-    'office.navigation',
-  );
+  const t = useTranslations('office.navigation');
 
   if (hasChildren) {
     return (
@@ -179,9 +177,7 @@ function NavigationChildItem({
   if (!item.href) {
     return null;
   }
-  const t = useTranslations(
-    'office.navigation',
-  );
+  const t = useTranslations('office.navigation');
 
   const active = isItemActive(item, pathname);
 
@@ -220,9 +216,7 @@ function SidebarContent({
   mobile?: boolean;
   onClose?: () => void;
 }) {
-  const t = useTranslations(
-    'office.navigation',
-  );
+  const t = useTranslations('office.navigation');
   return (
     <>
       <div

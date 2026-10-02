@@ -13,10 +13,7 @@ type OfficeShellProps = {
   user: OfficeUser;
 };
 
-export function OfficeShell({
-  children,
-  user,
-}: OfficeShellProps) {
+export function OfficeShell({ children, user }: OfficeShellProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const [isLoggingOut, setIsLoggingOut] = useState(false);

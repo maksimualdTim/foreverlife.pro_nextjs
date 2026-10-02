@@ -109,6 +109,15 @@
       "orderHistory": "Buyurtmalar tarixi",
       "settings": "Sozlamalar",
       "new": "YANGI"
+    },
+    "notifications": {
+      "title": "Bildirishnomalar",
+      "open": "Bildirishnomalarni ochish",
+      "unreadCount": "O‘qilmagan: {count}",
+      "markAllRead": "Barchasini o‘qilgan qilish",
+      "emptyTitle": "Bildirishnomalar yo‘q",
+      "emptyDescription": "Hisobingizga oid muhim bildirishnomalar shu yerda paydo bo‘ladi.",
+      "end": "Barcha bildirishnomalar yuklandi"
     }
   }
 }
