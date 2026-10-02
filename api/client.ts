@@ -5,6 +5,7 @@ import type { ApiRequestOptions, QueryParams, QueryValue } from './types';
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? '';
 
 const REFRESH_PATH = '/api/v1/auth/refresh';
+const LOGOUT_PATH = '/api/v1/auth/logout';
 
 /**
  * Shared refresh request.
@@ -164,7 +165,12 @@ async function request<T>(
    * Try refreshing it once and then repeat the
    * original request.
    */
-  if (response.status === 401 && allowRefresh && path !== REFRESH_PATH) {
+  if (
+    response.status === 401 &&
+    allowRefresh &&
+    path !== REFRESH_PATH &&
+    path !== LOGOUT_PATH
+  ) {
     const refreshed = await refreshAccessToken();
 
     if (refreshed) {

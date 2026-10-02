@@ -62,3 +62,7 @@ export function login(payload: LoginRequest) {
     body: payload,
   });
 }
+
+export async function logout(): Promise<void> {
+  await api.post<void>('/api/v1/auth/logout');
+}

@@ -37,7 +37,7 @@ export const officeNavigation: OfficeNavigationItem[] = [
     children: [
       {
         label: 'Структура',
-        href: '/office/tree/full',
+        href: '/office/tree',
         icon: Network,
       },
       {

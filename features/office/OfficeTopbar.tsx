@@ -29,6 +29,7 @@ type OfficeTopbarProps = {
   user: OfficeUser;
   onLogout?: () => void | Promise<void>;
   onMenuOpen: () => void;
+  isLoggingOut?: boolean;
 };
 
 function formatBalance(balance?: number | null): string {
@@ -43,6 +44,7 @@ export function OfficeTopbar({
   user,
   onLogout,
   onMenuOpen,
+  isLoggingOut = false,
 }: OfficeTopbarProps) {
   const router = useRouter();
 
@@ -63,6 +65,10 @@ export function OfficeTopbar({
         return;
 
       case 'logout':
+        if (isLoggingOut) {
+          return;
+        }
+
         await onLogout?.();
         return;
 
@@ -250,6 +256,7 @@ export function OfficeTopbar({
 
             <Dropdown.Menu
               aria-label="Меню пользователя"
+              disabledKeys={isLoggingOut ? ['logout'] : []}
               onAction={(key) => {
                 void handleAction(key);
               }}
@@ -297,7 +304,7 @@ export function OfficeTopbar({
               <Dropdown.Item id="logout" textValue="Выйти" variant="danger">
                 <LogOut size={19} strokeWidth={1.8} />
 
-                <Label>Выйти</Label>
+                <Label>{isLoggingOut ? 'Выход...' : 'Выйти'}</Label>
               </Dropdown.Item>
             </Dropdown.Menu>
           </Dropdown.Popover>
