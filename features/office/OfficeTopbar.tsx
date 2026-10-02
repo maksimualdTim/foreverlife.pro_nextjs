@@ -269,9 +269,9 @@ export function OfficeTopbar({
 
               <Separator />
 
+              {/* Main user actions */}
               <Dropdown.Menu
                 aria-label="Меню пользователя"
-                disabledKeys={isLoggingOut ? ['logout'] : []}
                 onAction={(key) => {
                   void handleAction(key);
                 }}
@@ -280,18 +280,21 @@ export function OfficeTopbar({
                   id="balance"
                   textValue="Баланс"
                   className="
-                  transition-colors duration-150
-                  hover:bg-brand-action-soft
-                "
+                    transition-colors duration-150
+                    hover:bg-brand-action-soft
+                  "
                 >
-                  <WalletCards size={19} strokeWidth={1.8} />
+                  <WalletCards
+                    size={19}
+                    strokeWidth={1.8}
+                  />
 
                   <Label
                     className="
-                    flex min-w-0 flex-1
-                    items-center
-                    justify-between gap-4
-                  "
+                      flex min-w-0 flex-1
+                      items-center
+                      justify-between gap-4
+                    "
                   >
                     <span>Баланс</span>
 
@@ -305,25 +308,57 @@ export function OfficeTopbar({
                   id="settings"
                   textValue="Настройки"
                   className="
-                  transition-colors duration-150
-                  hover:bg-brand-action-soft
-                "
+                    transition-colors duration-150
+                    hover:bg-brand-action-soft
+                  "
                 >
-                  <Settings size={19} strokeWidth={1.8} />
+                  <Settings
+                    size={19}
+                    strokeWidth={1.8}
+                  />
 
-                  <Label>Настройки</Label>
+                  <Label>
+                    Настройки
+                  </Label>
                 </Dropdown.Item>
+              </Dropdown.Menu>
 
-                <div className="sm:hidden">
-                  <LanguageSwitcher variant="menu" />
-                </div>
+              {/* Mobile language switcher */}
+              <div className="sm:hidden">
+                <LanguageSwitcher
+                  variant="menu"
+                />
+              </div>
 
-                <Separator />
+              <Separator />
 
-                <Dropdown.Item id="logout" textValue="Выйти" variant="danger">
-                  <LogOut size={19} strokeWidth={1.8} />
+              {/* Logout */}
+              <Dropdown.Menu
+                aria-label="Выход из аккаунта"
+                disabledKeys={
+                  isLoggingOut
+                    ? ['logout']
+                    : []
+                }
+                onAction={(key) => {
+                  void handleAction(key);
+                }}
+              >
+                <Dropdown.Item
+                  id="logout"
+                  textValue="Выйти"
+                  variant="danger"
+                >
+                  <LogOut
+                    size={19}
+                    strokeWidth={1.8}
+                  />
 
-                  <Label>{isLoggingOut ? 'Выход...' : 'Выйти'}</Label>
+                  <Label>
+                    {isLoggingOut
+                      ? 'Выход...'
+                      : 'Выйти'}
+                  </Label>
                 </Dropdown.Item>
               </Dropdown.Menu>
             </Dropdown.Popover>
