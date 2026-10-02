@@ -66,3 +66,17 @@ export function login(payload: LoginRequest) {
 export async function logout(): Promise<void> {
   await api.post<void>('/api/v1/auth/logout');
 }
+
+export type ChangePasswordRequest = {
+  current_password: string;
+  new_password: string;
+  password_confirmation: string;
+};
+
+export async function changePassword(
+  payload: ChangePasswordRequest
+): Promise<void> {
+  await api.post<void>('/api/v1/auth/change-password', {
+    body: payload,
+  });
+}

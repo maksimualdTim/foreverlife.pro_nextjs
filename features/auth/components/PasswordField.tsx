@@ -10,10 +10,13 @@ import { FieldValues, Path, useFormContext } from 'react-hook-form';
 type Props<T extends FieldValues> = {
   name: Path<T>;
   label: string;
-  placeholder: string;
+  placeholder?: string;
   showPasswordLabel: string;
   hidePasswordLabel: string;
   autoComplete: 'new-password' | 'current-password';
+
+  minLength?: number;
+  maxLength?: number;
 };
 
 export default function PasswordField<T extends FieldValues>({
@@ -23,16 +26,20 @@ export default function PasswordField<T extends FieldValues>({
   showPasswordLabel,
   hidePasswordLabel,
   autoComplete,
+  minLength,
+  maxLength,
 }: Props<T>) {
   const [visible, setVisible] = useState(false);
 
   const { register, getFieldState, formState } = useFormContext<T>();
 
-  const error = getFieldState(name, formState).error;
+  const { error } = getFieldState(name, formState);
+
+  const isInvalid = Boolean(error);
 
   return (
-    <TextField isRequired isInvalid={Boolean(error)} className="w-full">
-      <Label>{label}</Label>
+    <TextField isRequired isInvalid={isInvalid} className="w-full">
+    <Label>{label}</Label>
 
       <div className="relative">
         <Input
@@ -40,7 +47,9 @@ export default function PasswordField<T extends FieldValues>({
           type={visible ? 'text' : 'password'}
           autoComplete={autoComplete}
           placeholder={placeholder}
-          className="w-full border-default-200 focus:border-brand-action focus:ring-brand-action"
+          minLength={minLength}
+          maxLength={maxLength}
+          className="w-full hover:bg-white border-default-200 focus:border-brand-action focus:ring-brand-action"
         />
 
         <button
