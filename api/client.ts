@@ -6,6 +6,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? '';
 
 const REFRESH_PATH = '/api/v1/auth/refresh';
 const LOGOUT_PATH = '/api/v1/auth/logout';
+const LOGIN_PATH = '/api/v1/auth/login';
 
 /**
  * Shared refresh request.
@@ -169,7 +170,8 @@ async function request<T>(
     response.status === 401 &&
     allowRefresh &&
     path !== REFRESH_PATH &&
-    path !== LOGOUT_PATH
+    path !== LOGOUT_PATH && 
+    path !== LOGIN_PATH
   ) {
     const refreshed = await refreshAccessToken();
 
