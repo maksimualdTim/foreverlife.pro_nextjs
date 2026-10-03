@@ -1,21 +1,6 @@
+import { PartnerStatus } from '../partner-status/types';
+
 export type TreeSide = 'left' | 'right';
-
-export type PartnerStatusCode =
-  | 'partner'
-  | 'leader'
-  | 'bronze'
-  | 'silver'
-  | 'gold'
-  | 'platinum'
-  | 'ruby'
-  | 'emerald'
-  | 'brilliant'
-  | 'prime';
-
-export type PartnerStatus = {
-  code: PartnerStatusCode;
-  name: string;
-};
 
 export type EmptyTreeSlot = {
   type: 'empty';

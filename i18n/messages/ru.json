@@ -138,6 +138,38 @@
       "emptyTitle": "Нет уведомлений",
       "emptyDescription": "Здесь будут появляться важные уведомления вашего аккаунта.",
       "end": "Все уведомления загружены"
+    },
+    "status": {
+      "title": "Статус",
+      "description": "Отслеживайте выполнение требований для достижения следующих статусов.",
+      "leftBranch": "Левая ветка",
+      "rightBranch": "Правая ветка",
+      "pointsShort": "Б",
+      "progressTitle": "Достижения",
+      "progressDescription": "Прогресс по объёму и личным партнёрам для каждого статуса.",
+      "volumeRequirement": "Объём",
+      "partnersRequirement": "Личные партнёры",
+      "countedPartners": "Личные партнёры, учитывающиеся для статуса",
+      "haveRequired": "Есть: {current} / Требуется: {required}",
+      "achieved": "Достигнут",
+      "nextStatus": "Следующая цель",
+      "notAchieved": "Не достигнут",
+      "expandPartners": "Показать партнёров",
+      "collapsePartners": "Скрыть партнёров",
+      "currentGoal": "Текущая цель",
+      "locked": "Закрыто",
+      "ranks": {
+        "partner": "Partner",
+        "leader": "Leader",
+        "bronze": "Bronze",
+        "silver": "Silver",
+        "gold": "Gold",
+        "platinum": "Platinum",
+        "ruby": "Ruby",
+        "emerald": "Emerald",
+        "brilliant": "Brilliant",
+        "prime": "Prime"
+      }
     }
   }
 }

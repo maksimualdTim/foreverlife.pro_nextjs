@@ -284,10 +284,7 @@ export function OfficeTopbar({
                     hover:bg-brand-action-soft
                   "
                 >
-                  <WalletCards
-                    size={19}
-                    strokeWidth={1.8}
-                  />
+                  <WalletCards size={19} strokeWidth={1.8} />
 
                   <Label
                     className="
@@ -312,22 +309,15 @@ export function OfficeTopbar({
                     hover:bg-brand-action-soft
                   "
                 >
-                  <Settings
-                    size={19}
-                    strokeWidth={1.8}
-                  />
+                  <Settings size={19} strokeWidth={1.8} />
 
-                  <Label>
-                    Настройки
-                  </Label>
+                  <Label>Настройки</Label>
                 </Dropdown.Item>
               </Dropdown.Menu>
 
               {/* Mobile language switcher */}
               <div className="sm:hidden">
-                <LanguageSwitcher
-                  variant="menu"
-                />
+                <LanguageSwitcher variant="menu" />
               </div>
 
               <Separator />
@@ -335,30 +325,15 @@ export function OfficeTopbar({
               {/* Logout */}
               <Dropdown.Menu
                 aria-label="Выход из аккаунта"
-                disabledKeys={
-                  isLoggingOut
-                    ? ['logout']
-                    : []
-                }
+                disabledKeys={isLoggingOut ? ['logout'] : []}
                 onAction={(key) => {
                   void handleAction(key);
                 }}
               >
-                <Dropdown.Item
-                  id="logout"
-                  textValue="Выйти"
-                  variant="danger"
-                >
-                  <LogOut
-                    size={19}
-                    strokeWidth={1.8}
-                  />
+                <Dropdown.Item id="logout" textValue="Выйти" variant="danger">
+                  <LogOut size={19} strokeWidth={1.8} />
 
-                  <Label>
-                    {isLoggingOut
-                      ? 'Выход...'
-                      : 'Выйти'}
-                  </Label>
+                  <Label>{isLoggingOut ? 'Выход...' : 'Выйти'}</Label>
                 </Dropdown.Item>
               </Dropdown.Menu>
             </Dropdown.Popover>

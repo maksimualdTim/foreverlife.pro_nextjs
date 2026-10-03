@@ -1,6 +1,6 @@
-import { TREE_STATUS_ICONS } from '../constants';
-import { PartnerStatusCode } from '../types';
+import { PARTNER_STATUS_ICONS } from '@/features/partner-status/constants';
+import { PartnerStatusCode } from '@/features/partner-status/types';
 
 export default function getStatusIconUrl(code: PartnerStatusCode): string {
-  return TREE_STATUS_ICONS[code] ?? TREE_STATUS_ICONS.partner;
+  return PARTNER_STATUS_ICONS[code] ?? PARTNER_STATUS_ICONS.partner;
 }

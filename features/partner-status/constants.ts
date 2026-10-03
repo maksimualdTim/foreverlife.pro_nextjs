@@ -1,6 +1,6 @@
 import type { PartnerStatusCode } from './types';
 
-export const TREE_STATUS_ICONS: Record<PartnerStatusCode, string> = {
+export const PARTNER_STATUS_ICONS: Record<PartnerStatusCode, string> = {
   partner: '/statuses/partner.png',
   leader: '/statuses/leader.png',
   bronze: '/statuses/bronze.png',

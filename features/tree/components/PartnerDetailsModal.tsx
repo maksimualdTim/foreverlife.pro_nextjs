@@ -11,8 +11,9 @@ import {
 
 import { Modal, Separator } from '@heroui/react';
 
-import type { PartnerStatusCode, PartnerTreeNode } from '../types';
+import type { PartnerTreeNode } from '../types';
 import getStatusIconUrl from '../lib/getStatusIconUrl';
+import { PartnerStatusCode } from '@/features/partner-status/types';
 
 type PartnerDetailsModalProps = {
   partner: PartnerTreeNode | null;

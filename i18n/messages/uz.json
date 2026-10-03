@@ -118,6 +118,38 @@
       "emptyTitle": "Bildirishnomalar yo‘q",
       "emptyDescription": "Hisobingizga oid muhim bildirishnomalar shu yerda paydo bo‘ladi.",
       "end": "Barcha bildirishnomalar yuklandi"
+    },
+    "status": {
+      "title": "Status",
+      "description": "Keyingi statuslarga erishish uchun talablarning bajarilishini kuzating.",
+      "leftBranch": "Chap tarmoq",
+      "rightBranch": "O‘ng tarmoq",
+      "pointsShort": "B",
+      "progressTitle": "Yutuqlar",
+      "progressDescription": "Har bir status uchun hajm va shaxsiy hamkorlar bo‘yicha progress.",
+      "volumeRequirement": "Hajm",
+      "partnersRequirement": "Shaxsiy hamkorlar",
+      "countedPartners": "Status uchun hisobga olinadigan shaxsiy hamkorlar",
+      "haveRequired": "Mavjud: {current} / Kerak: {required}",
+      "achieved": "Erishilgan",
+      "nextStatus": "Keyingi maqsad",
+      "notAchieved": "Erishilmagan",
+      "expandPartners": "Hamkorlarni ko‘rsatish",
+      "collapsePartners": "Hamkorlarni yashirish",
+      "currentGoal": "Joriy maqsad",
+      "locked": "Yopiq",
+      "ranks": {
+        "partner": "Partner",
+        "leader": "Leader",
+        "bronze": "Bronze",
+        "silver": "Silver",
+        "gold": "Gold",
+        "platinum": "Platinum",
+        "ruby": "Ruby",
+        "emerald": "Emerald",
+        "brilliant": "Brilliant",
+        "prime": "Prime"
+      }
     }
   }
 }
