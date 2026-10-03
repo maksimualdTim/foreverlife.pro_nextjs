@@ -2,7 +2,13 @@
 
 import Image from 'next/image';
 
-import { Check, ChevronDown, CircleCheck, GitBranch, LockKeyhole } from 'lucide-react';
+import {
+  Check,
+  ChevronDown,
+  CircleCheck,
+  GitBranch,
+  LockKeyhole,
+} from 'lucide-react';
 
 import { useTranslations } from 'next-intl';
 
@@ -27,10 +33,8 @@ export function StatusDashboard({ status }: StatusDashboardProps) {
     new Set()
   );
 
-const firstUnachievedIndex =
-  status.statuses.findIndex(
-    (item) =>
-      !isStatusAchieved(item),
+  const firstUnachievedIndex = status.statuses.findIndex(
+    (item) => !isStatusAchieved(item)
   );
 
   const toggleStatus = (code: PartnerStatusCode) => {
@@ -47,47 +51,39 @@ const firstUnachievedIndex =
     });
   };
 
-function getStatusState(
-  index: number,
-  firstUnachievedIndex: number,
-): StatusState {
-  /*
-   * Все статусы достигнуты.
-   */
-  if (
-    firstUnachievedIndex === -1
-  ) {
-    return 'achieved';
-  }
+  function getStatusState(
+    index: number,
+    firstUnachievedIndex: number
+  ): StatusState {
+    /*
+     * Все статусы достигнуты.
+     */
+    if (firstUnachievedIndex === -1) {
+      return 'achieved';
+    }
 
-  /*
-   * Всё до первой невыполненной
-   * ступени уже достигнуто.
-   */
-  if (
-    index <
-    firstUnachievedIndex
-  ) {
-    return 'achieved';
-  }
+    /*
+     * Всё до первой невыполненной
+     * ступени уже достигнуто.
+     */
+    if (index < firstUnachievedIndex) {
+      return 'achieved';
+    }
 
-  /*
-   * Первая невыполненная —
-   * текущая цель.
-   */
-  if (
-    index ===
-    firstUnachievedIndex
-  ) {
-    return 'current';
-  }
+    /*
+     * Первая невыполненная —
+     * текущая цель.
+     */
+    if (index === firstUnachievedIndex) {
+      return 'current';
+    }
 
-  /*
-   * Все последующие пока
-   * заблокированы.
-   */
-  return 'locked';
-}
+    /*
+     * Все последующие пока
+     * заблокированы.
+     */
+    return 'locked';
+  }
 
   return (
     <section
@@ -180,40 +176,27 @@ function getStatusState(
             sm:p-5
           "
         >
-{status.statuses.map(
-  (item, index) => {
-    const state =
-      getStatusState(
-        index,
-        firstUnachievedIndex,
-      );
+          {status.statuses.map((item, index) => {
+            const state = getStatusState(index, firstUnachievedIndex);
 
-    const isOpen =
-      openStatuses.has(
-        item.code,
-      );
+            const isOpen = openStatuses.has(item.code);
 
-    return (
-      <StatusCard
-        key={item.code}
-        status={item}
-        state={state}
-        isOpen={isOpen}
-        onToggle={() => {
-          if (
-            state === 'locked'
-          ) {
-            return;
-          }
+            return (
+              <StatusCard
+                key={item.code}
+                status={item}
+                state={state}
+                isOpen={isOpen}
+                onToggle={() => {
+                  if (state === 'locked') {
+                    return;
+                  }
 
-          toggleStatus(
-            item.code,
-          );
-        }}
-      />
-    );
-  },
-)}
+                  toggleStatus(item.code);
+                }}
+              />
+            );
+          })}
         </div>
       </div>
     </section>
@@ -313,18 +296,15 @@ function StatusCard({
 
   const statusName = t(`ranks.${status.code}`);
 
-const achieved =
-  state === 'achieved';
+  const achieved = state === 'achieved';
 
-const current =
-  state === 'current';
+  const current = state === 'current';
 
-const locked =
-  state === 'locked';
+  const locked = state === 'locked';
 
   return (
     <div
-    className={[
+      className={[
         'overflow-hidden',
         'rounded-2xl',
         'border',
@@ -332,16 +312,11 @@ const locked =
         'duration-200',
 
         current
-        ? [
-            'border-brand-action/30',
-            'bg-brand-action-soft/35',
-            ].join(' ')
-        : 'border-default-200 bg-background',
+          ? ['border-brand-action/30', 'bg-brand-action-soft/35'].join(' ')
+          : 'border-default-200 bg-background',
 
-        locked
-        ? 'opacity-45 grayscale'
-        : '',
-    ].join(' ')}
+        locked ? 'opacity-45 grayscale' : '',
+      ].join(' ')}
     >
       <div
         className="
@@ -395,7 +370,7 @@ const locked =
               {statusName}
             </div>
             <div className="mt-1">
-            <StatusBadge state={state} />
+              <StatusBadge state={state} />
             </div>
           </div>
         </div>
@@ -422,19 +397,19 @@ const locked =
           />
         </div>
 
-{/* Status / accordion */}
-<div
-  className="
+        {/* Status / accordion */}
+        <div
+          className="
     flex
     shrink-0
     items-center
     justify-end
     gap-2
   "
->
-  {achieved && (
-    <div
-      className="
+        >
+          {achieved && (
+            <div
+              className="
         flex size-8
         shrink-0
         items-center
@@ -443,17 +418,14 @@ const locked =
         bg-brand-teal
         text-white
       "
-    >
-      <Check
-        size={17}
-        strokeWidth={2.2}
-      />
-    </div>
-  )}
+            >
+              <Check size={17} strokeWidth={2.2} />
+            </div>
+          )}
 
-  {current && (
-    <div
-      className="
+          {current && (
+            <div
+              className="
         size-8
         shrink-0
         rounded-full
@@ -461,12 +433,12 @@ const locked =
         border-brand-action/30
         bg-background
       "
-    />
-  )}
+            />
+          )}
 
-  {locked && (
-    <div
-      className="
+          {locked && (
+            <div
+              className="
         flex size-8
         shrink-0
         items-center
@@ -475,26 +447,18 @@ const locked =
         bg-default-100
         text-default-400
       "
-    >
-      <LockKeyhole
-        size={16}
-        strokeWidth={1.8}
-      />
-    </div>
-  )}
+            >
+              <LockKeyhole size={16} strokeWidth={1.8} />
+            </div>
+          )}
 
-  {!locked &&
-    hasPartners && (
-      <button
-        type="button"
-        aria-label={t(
-          isOpen
-            ? 'collapsePartners'
-            : 'expandPartners',
-        )}
-        aria-expanded={isOpen}
-        onClick={onToggle}
-        className="
+          {!locked && hasPartners && (
+            <button
+              type="button"
+              aria-label={t(isOpen ? 'collapsePartners' : 'expandPartners')}
+              aria-expanded={isOpen}
+              onClick={onToggle}
+              className="
           inline-flex size-9
           shrink-0
           items-center
@@ -510,22 +474,20 @@ const locked =
           focus-visible:ring-2
           focus-visible:ring-brand-action
         "
-      >
-        <ChevronDown
-          size={19}
-          strokeWidth={1.8}
-          className={[
-            'transition-transform',
-            'duration-200',
+            >
+              <ChevronDown
+                size={19}
+                strokeWidth={1.8}
+                className={[
+                  'transition-transform',
+                  'duration-200',
 
-            isOpen
-              ? 'rotate-180'
-              : '',
-          ].join(' ')}
-        />
-      </button>
-    )}
-</div>
+                  isOpen ? 'rotate-180' : '',
+                ].join(' ')}
+              />
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Partners */}
@@ -737,19 +699,10 @@ function RequirementProgressBar({
   );
 }
 
-function StatusBadge({
-  state,
-}: {
-  state: StatusState;
-}) {
-  const t =
-    useTranslations(
-      'office.status',
-    );
+function StatusBadge({ state }: { state: StatusState }) {
+  const t = useTranslations('office.status');
 
-  if (
-    state === 'achieved'
-  ) {
+  if (state === 'achieved') {
     return (
       <span
         className="
@@ -764,19 +717,14 @@ function StatusBadge({
           text-brand-teal
         "
       >
-        <CircleCheck
-          size={13}
-          strokeWidth={2}
-        />
+        <CircleCheck size={13} strokeWidth={2} />
 
         {t('achieved')}
       </span>
     );
   }
 
-  if (
-    state === 'current'
-  ) {
+  if (state === 'current') {
     return (
       <span
         className="
@@ -809,10 +757,7 @@ function StatusBadge({
         text-default-500
       "
     >
-      <LockKeyhole
-        size={12}
-        strokeWidth={1.8}
-      />
+      <LockKeyhole size={12} strokeWidth={1.8} />
 
       {t('locked')}
     </span>

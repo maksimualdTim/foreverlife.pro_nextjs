@@ -1,0 +1,25 @@
+import { api } from '@/api/client';
+
+import type { CurrentUser } from '../types';
+
+type CurrentUserResponse = {
+  first_name: string;
+  last_name: string;
+  public_id: string;
+  phone: string;
+  balance: number;
+};
+
+export async function getCurrentUser(): Promise<CurrentUser> {
+  const user = await api.get<CurrentUserResponse>('/api/v1/users/me');
+
+  return {
+    firstName: user.first_name,
+    lastName: user.last_name,
+    publicId: user.public_id,
+    phone: user.phone,
+    balance: user.balance,
+
+    avatarUrl: null,
+  };
+}

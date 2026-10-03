@@ -6,17 +6,19 @@ import { logout } from '@/features/auth/api/auth';
 
 import { OfficeSidebar } from './OfficeSidebar';
 
-import { OfficeTopbar, type OfficeUser } from './OfficeTopbar';
+import { OfficeTopbar } from './OfficeTopbar';
+import { useCurrentUser } from '../hooks/useCurrentUser';
 
 type OfficeShellProps = {
   children: ReactNode;
-  user: OfficeUser;
 };
 
-export function OfficeShell({ children, user }: OfficeShellProps) {
+export function OfficeShell({ children }: OfficeShellProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const [isLoggingOut, setIsLoggingOut] = useState(false);
+
+  const { user, error, isLoading } = useCurrentUser();
 
   const handleLogout = useCallback(async () => {
     if (isLoggingOut) {
@@ -42,6 +44,13 @@ export function OfficeShell({ children, user }: OfficeShellProps) {
       throw error;
     }
   }, [isLoggingOut]);
+
+  if (isLoading || !user) {
+    return;
+  }
+  if (error) {
+    return;
+  }
 
   return (
     <div className="min-h-screen bg-default-50">

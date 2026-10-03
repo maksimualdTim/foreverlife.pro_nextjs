@@ -5,8 +5,16 @@ import type { ApiRequestOptions, QueryParams, QueryValue } from './types';
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? '';
 
 const REFRESH_PATH = '/api/v1/auth/refresh';
-const LOGOUT_PATH = '/api/v1/auth/logout';
-const LOGIN_PATH = '/api/v1/auth/login';
+
+const NO_REFRESH_PATHS = new Set([
+  '/api/v1/auth/login',
+  '/api/v1/auth/logout',
+  REFRESH_PATH,
+  '/api/v1/auth/register',
+  '/api/v1/auth/forgot-password',
+  '/api/v1/auth/reset-password',
+  '/api/v1/auth/exchange',
+]);
 
 /**
  * Shared refresh request.
@@ -160,24 +168,25 @@ async function request<T>(
           : JSON.stringify(body),
   });
 
+  const shouldHandleUnauthorized =
+    response.status === 401 && !NO_REFRESH_PATHS.has(path);
+
   /**
    * Access token may have expired.
    *
    * Try refreshing it once and then repeat the
    * original request.
    */
-  if (
-    response.status === 401 &&
-    allowRefresh &&
-    path !== REFRESH_PATH &&
-    path !== LOGOUT_PATH && 
-    path !== LOGIN_PATH
-  ) {
-    const refreshed = await refreshAccessToken();
+  if (shouldHandleUnauthorized) {
+    if (allowRefresh) {
+      const refreshed = await refreshAccessToken();
 
-    if (refreshed) {
-      return request<T>(method, path, options, false);
+      if (refreshed) {
+        return request<T>(method, path, options, false);
+      }
     }
+
+    redirectToSignIn();
   }
 
   if (!response.ok) {
@@ -210,3 +219,19 @@ export const api = {
     return request<T>('DELETE', path, options);
   },
 };
+
+function redirectToSignIn(): void {
+  if (typeof window === 'undefined') {
+    return;
+  }
+
+  const currentUrl = `${window.location.pathname}${window.location.search}`;
+
+  const url = new URL('/signin', window.location.origin);
+
+  if (window.location.pathname.startsWith('/office')) {
+    url.searchParams.set('next', currentUrl);
+  }
+
+  window.location.replace(url.toString());
+}

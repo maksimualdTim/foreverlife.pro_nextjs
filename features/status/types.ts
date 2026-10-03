@@ -31,7 +31,4 @@ export type StatusOverview = {
   statuses: StatusRequirement[];
 };
 
-export type StatusState =
-  | 'achieved'
-  | 'current'
-  | 'locked';
+export type StatusState = 'achieved' | 'current' | 'locked';

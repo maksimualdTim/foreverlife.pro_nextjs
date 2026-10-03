@@ -16,19 +16,11 @@ import {
   WalletCards,
 } from 'lucide-react';
 import { LanguageSwitcher } from '@/i18n/components/LanguageSwitcher';
-import { NotificationBell } from '../notifications/components/NotificationBell';
-
-export type OfficeUser = {
-  firstName: string;
-  lastName: string;
-  publicId?: string | null;
-  phone?: string | null;
-  avatarUrl?: string | null;
-  balance?: number | null;
-};
+import { NotificationBell } from '@/features/notifications/components/NotificationBell';
+import { CurrentUser } from '../types';
 
 type OfficeTopbarProps = {
-  user: OfficeUser;
+  user: CurrentUser;
   onLogout?: () => void | Promise<void>;
   onMenuOpen: () => void;
   isLoggingOut?: boolean;
