@@ -1,42 +1,36 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import useSWR from 'swr';
 
-import { getCurrentUser } from '../api/current-user';
+import { CURRENT_USER_KEY, getCurrentUser } from '../api/current-user';
 
 import type { CurrentUser } from '../types';
 
 export function useCurrentUser() {
-  const [user, setUser] = useState<CurrentUser | null>(null);
+  const { data, error, isLoading, isValidating, mutate } = useSWR<CurrentUser>(
+    CURRENT_USER_KEY,
+    () => getCurrentUser(),
+    {
+      revalidateOnFocus: false,
+      revalidateOnReconnect: true,
 
-  const [isLoading, setIsLoading] = useState(true);
-
-  const [error, setError] = useState<unknown>(null);
-
-  const loadUser = useCallback(async () => {
-    setIsLoading(true);
-    setError(null);
-
-    try {
-      const currentUser = await getCurrentUser();
-
-      setUser(currentUser);
-    } catch (error) {
-      setError(error);
-    } finally {
-      setIsLoading(false);
+      /*
+       * 401 уже обрабатывает api/client.
+       * Не нужно, чтобы SWR самостоятельно
+       * бесконечно повторял запрос.
+       */
+      shouldRetryOnError: false,
     }
-  }, []);
-
-  useEffect(() => {
-    void loadUser();
-  }, [loadUser]);
+  );
 
   return {
-    user,
+    user: data ?? null,
+
     isLoading,
+    isValidating,
+
     error,
 
-    refetch: loadUser,
+    mutate,
   };
 }

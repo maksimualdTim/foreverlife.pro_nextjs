@@ -9,9 +9,10 @@ type CurrentUserResponse = {
   phone: string;
   balance: number;
 };
+export const CURRENT_USER_KEY = '/api/v1/users/me';
 
 export async function getCurrentUser(): Promise<CurrentUser> {
-  const user = await api.get<CurrentUserResponse>('/api/v1/users/me');
+  const user = await api.get<CurrentUserResponse>(CURRENT_USER_KEY);
 
   return {
     firstName: user.first_name,

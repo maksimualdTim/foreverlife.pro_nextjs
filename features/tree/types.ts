@@ -38,6 +38,14 @@ export type PartnerTreeNode = {
 
   isExpanded: boolean;
 
+  /**
+   * Tells frontend whether the children for this node
+   * have already been resolved.
+   *
+   * This is NOT a backend field.
+   */
+  childrenLoaded: boolean;
+
   children: BinaryTreeSlot[];
 };
 

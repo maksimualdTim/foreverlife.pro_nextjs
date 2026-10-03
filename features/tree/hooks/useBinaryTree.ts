@@ -8,49 +8,13 @@ import type {
   TreePlacementTarget,
   TreeSearchResult,
 } from '../types';
-import { getAvailableTreePartners, getTree } from '../api/tree';
-
-const MOCK_AVAILABLE_PARTNERS: TreeSearchResult[] = [
-  {
-    publicId: '20010111',
-    firstName: 'Алишер',
-    lastName: 'Каримов',
-  },
-  {
-    publicId: '20010222',
-    firstName: 'Мадина',
-    lastName: 'Хасанова',
-  },
-  {
-    publicId: '20010333',
-    firstName: 'Дилшод',
-    lastName: 'Рахимов',
-  },
-];
-
-const MOCK_SEARCH_PARTNERS: TreeSearchResult[] = [
-  {
-    publicId: 'RN10AB01',
-    firstName: 'Рано',
-    lastName: 'Хамроева',
-  },
-  {
-    publicId: 'AL20CD02',
-    firstName: 'Алишер',
-    lastName: 'Ахмедов',
-  },
-  {
-    publicId: 'MK30EF03',
-    firstName: 'Малика',
-    lastName: 'Абдуллаева',
-  },
-  {
-    publicId: 'JK40GH04',
-    firstName: 'Жахонгир',
-    lastName: 'Каримов',
-  },
-  ...MOCK_AVAILABLE_PARTNERS,
-];
+import {
+  getAvailableTreePartners,
+  getTree,
+  searchTreePartners,
+} from '../api/tree';
+import { createEmptySlots, findNode } from '../lib/normalizeTree';
+import { ApiError } from '@/api/error';
 
 function createEmptySlot(
   parentPublicId: string,
@@ -163,6 +127,7 @@ function createPlacedPartner(
     },
 
     isExpanded: true,
+    childrenLoaded: true,
 
     children: [
       createEmptySlot(partner.publicId, 'left'),
@@ -186,7 +151,7 @@ export function useBinaryTree(currentUserPublicId: string) {
 
   const [availablePartners, setAvailablePartners] = useState<
     TreeSearchResult[]
-  >(MOCK_AVAILABLE_PARTNERS);
+  >([]);
 
   const [isPlacingPartner, setIsPlacingPartner] = useState(false);
 
@@ -230,16 +195,6 @@ export function useBinaryTree(currentUserPublicId: string) {
     }
   }, []);
 
-  const loadAvailablePartners = useCallback(async () => {
-    try {
-      const partners = await getAvailableTreePartners();
-
-      setAvailablePartners(partners);
-    } catch {
-      setAvailablePartners([]);
-    }
-  }, []);
-
   useEffect(() => {
     void loadTree(currentUserPublicId);
   }, [currentUserPublicId, loadTree]);
@@ -260,23 +215,11 @@ export function useBinaryTree(currentUserPublicId: string) {
     setIsSearching(true);
 
     try {
-      await new Promise((resolve) => {
-        window.setTimeout(resolve, 250);
-      });
-
       if (requestId !== searchRequestId.current) {
         return;
       }
 
-      const results = MOCK_SEARCH_PARTNERS.filter((partner) => {
-        const fullName =
-          `${partner.firstName} ${partner.lastName}`.toLocaleLowerCase('ru-RU');
-
-        return (
-          fullName.includes(normalizedQuery) ||
-          String(partner.publicId).includes(normalizedQuery)
-        );
-      });
+      const results = await searchTreePartners(query);
 
       setSearchResults(results);
     } finally {
@@ -301,18 +244,159 @@ export function useBinaryTree(currentUserPublicId: string) {
     await loadTree(currentUserPublicId);
   }, [currentUserPublicId, loadTree]);
 
-  const toggleNode = useCallback(async (nodeId: string) => {
-    setRootNode((current) => {
-      if (!current) {
-        return current;
+  const loadingNodeIdsRef = useRef<Set<string>>(new Set());
+
+  const toggleNode = useCallback(
+    async (nodeId: string) => {
+      const currentRoot = rootNode;
+
+      if (!currentRoot) {
+        return;
       }
 
-      return updateNode(current, nodeId, (node) => ({
-        ...node,
-        isExpanded: !node.isExpanded,
-      }));
-    });
-  }, []);
+      const node = findNode(currentRoot, nodeId);
+
+      if (!node) {
+        return;
+      }
+
+      /*
+       * Already open.
+       *
+       * Collapse is always local.
+       */
+      if (node.isExpanded) {
+        setRootNode((current) => {
+          if (!current) {
+            return current;
+          }
+
+          return updateNode(current, nodeId, (currentNode) => ({
+            ...currentNode,
+            isExpanded: false,
+          }));
+        });
+
+        return;
+      }
+
+      /*
+       * Children were already loaded earlier.
+       *
+       * Just reopen locally.
+       */
+      if (node.childrenLoaded) {
+        setRootNode((current) => {
+          if (!current) {
+            return current;
+          }
+
+          return updateNode(current, nodeId, (currentNode) => ({
+            ...currentNode,
+            isExpanded: true,
+          }));
+        });
+
+        return;
+      }
+
+      /*
+       * Backend already tells us that neither
+       * left nor right child exists.
+       *
+       * No API request is necessary.
+       */
+      if (!node.leftBranchPublicId && !node.rightBranchPublicId) {
+        setRootNode((current) => {
+          if (!current) {
+            return current;
+          }
+
+          return updateNode(current, nodeId, (currentNode) => ({
+            ...currentNode,
+
+            isExpanded: true,
+
+            childrenLoaded: true,
+
+            children: createEmptySlots(currentNode.publicId),
+          }));
+        });
+
+        return;
+      }
+
+      /*
+       * Prevent double clicks from starting
+       * several requests for the same node.
+       */
+      if (loadingNodeIdsRef.current.has(nodeId)) {
+        return;
+      }
+
+      loadingNodeIdsRef.current.add(nodeId);
+
+      try {
+        const loadedNode = await getTree(nodeId, 1);
+
+        setRootNode((current) => {
+          if (!current) {
+            return current;
+          }
+
+          return updateNode(current, nodeId, (currentNode) => ({
+            /*
+             * Preserve UI state but refresh
+             * backend values as well.
+             */
+            ...currentNode,
+            ...loadedNode,
+
+            isExpanded: true,
+
+            childrenLoaded: true,
+
+            children: loadedNode.children,
+          }));
+        });
+      } catch (error) {
+        /*
+         * According to current backend contract,
+         * 404 means there are no descendants.
+         */
+        if (error instanceof ApiError && error.status === 404) {
+          setRootNode((current) => {
+            if (!current) {
+              return current;
+            }
+
+            return updateNode(current, nodeId, (currentNode) => ({
+              ...currentNode,
+
+              isExpanded: true,
+
+              childrenLoaded: true,
+
+              children: createEmptySlots(currentNode.publicId),
+            }));
+          });
+
+          return;
+        }
+
+        /*
+         * Do not mark children as loaded
+         * on a real request failure.
+         *
+         * User can retry by clicking again.
+         */
+        console.error('Failed to load tree node', error);
+      } finally {
+        loadingNodeIdsRef.current.delete(nodeId);
+      }
+    },
+    [rootNode]
+  );
 
   const openPartnerDetails = useCallback((partner: PartnerTreeNode) => {
     setSelectedPartner(partner);

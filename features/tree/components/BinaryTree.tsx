@@ -7,12 +7,11 @@ import { TreeLoading } from './TreeLoading';
 import { TreeToolbar } from './TreeToolbar';
 
 import { useBinaryTree } from '../hooks/useBinaryTree';
+import { useCurrentUser } from '@/features/office/hooks/useCurrentUser';
 
-type BinaryTreeProps = {
-  currentUserPublicId: string;
-};
+export function BinaryTree() {
+  const { user, isLoading: isUserLoading } = useCurrentUser();
 
-export function BinaryTree({ currentUserPublicId }: BinaryTreeProps) {
   const {
     rootNode,
 
@@ -42,12 +41,14 @@ export function BinaryTree({ currentUserPublicId }: BinaryTreeProps) {
     openPlacement,
     closePlacement,
     placePartner,
-  } = useBinaryTree(currentUserPublicId);
+  } = useBinaryTree(user?.publicId ?? '');
 
   if (isLoading && !rootNode) {
     return <TreeLoading />;
   }
-
+  if (isUserLoading || !user) {
+    return <TreeLoading />;
+  }
   return (
     <section className="flex min-h-0 flex-1 flex-col">
       <div className="mb-6">
