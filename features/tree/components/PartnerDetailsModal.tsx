@@ -56,7 +56,7 @@ export function PartnerDetailsModal({
   if (!partner) {
     return null;
   }
-  const t = useTranslations("office.tree")
+  const t = useTranslations('office.tree');
 
   const fullName = getFullName(partner);
 
@@ -102,9 +102,15 @@ export function PartnerDetailsModal({
 
             <Modal.Body className="px-6 py-5">
               <div className="grid grid-cols-2 gap-3">
-                <VolumeCard label={t("leftBranch")} value={partner.leftVolume} />
+                <VolumeCard
+                  label={t('leftBranch')}
+                  value={partner.leftVolume}
+                />
 
-                <VolumeCard label={t("rightBranch")} value={partner.rightVolume} />
+                <VolumeCard
+                  label={t('rightBranch')}
+                  value={partner.rightVolume}
+                />
               </div>
 
               <Separator className="my-5" />
@@ -125,7 +131,7 @@ export function PartnerDetailsModal({
 
                 <DetailsRow
                   icon={Network}
-                  label={t("sponsor")}
+                  label={t('sponsor')}
                   value={
                     partner.sponsorPublicId !== null
                       ? String(partner.sponsorPublicId)
@@ -135,7 +141,7 @@ export function PartnerDetailsModal({
 
                 <DetailsRow
                   icon={CalendarDays}
-                  label={t("regDate")}
+                  label={t('regDate')}
                   value={formatDate(partner.registeredAt)}
                 />
               </div>
@@ -160,7 +166,7 @@ export function PartnerDetailsModal({
                   focus-visible:ring-offset-2
                 "
               >
-                {t("close")}
+                {t('close')}
               </button>
             </Modal.Footer>
           </Modal.Dialog>

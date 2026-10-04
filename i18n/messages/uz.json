@@ -185,6 +185,25 @@
         "repeatPlaceholder": "Yangi parolni takrorlang",
         "change": "Parolni o'zgartirish"
       }
+    },
+    "partners": {
+      "title": "Shaxsiy hamkorlar",
+      "description": "Siz shaxsan taklif qilgan hamkorlar.",
+      "total": "Jami: {count}",
+      "searchPlaceholder": "Ism, familiya yoki ID",
+      "clearSearch": "Qidiruvni tozalash",
+      "searchResult": "«{query}» bo‘yicha topildi: {count}",
+      "emptyTitle": "Hozircha hamkorlar yo‘q",
+      "emptyDescription": "Siz shaxsan taklif qilgan hamkorlar shu yerda paydo bo‘ladi.",
+      "searchEmptyTitle": "Hech narsa topilmadi",
+      "searchEmptyDescription": "Qidiruv so‘rovini o‘zgartirib ko‘ring.",
+      "loadError": "Hamkorlar ro‘yxatini yuklab bo‘lmadi.",
+      "retry": "Qayta urinish",
+      "columns": {
+        "id": "ID",
+        "partner": "Hamkor",
+        "registeredAt": "Ro‘yxatdan o‘tgan sana"
+      }
     }
   }
 }

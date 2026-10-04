@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default function SettingsPage() {
-  const t = useTranslations("office.settings")
+  const t = useTranslations('office.settings');
   return (
     <section
       className="
@@ -25,7 +25,7 @@ export default function SettingsPage() {
             text-foreground
           "
         >
-          {t("title")}
+          {t('title')}
         </h1>
 
         <p
@@ -35,7 +35,7 @@ export default function SettingsPage() {
             text-default-500
           "
         >
-          {t("description")}
+          {t('description')}
         </p>
       </div>
 

@@ -184,6 +184,25 @@
         "repeatPlaceholder": "Жаңа құпия сөзді қайталаңыз",
         "change": "Құпия сөзді өзгерту"
       }
+    },
+    "partners": {
+      "title": "Жеке серіктестер",
+      "description": "Сіз жеке шақырған серіктестер.",
+      "total": "Барлығы: {count}",
+      "searchPlaceholder": "Аты, тегі немесе ID",
+      "clearSearch": "Іздеуді тазарту",
+      "searchResult": "«{query}» бойынша табылды: {count}",
+      "emptyTitle": "Әзірге серіктестер жоқ",
+      "emptyDescription": "Сіз жеке шақырған серіктестер осы жерде көрсетіледі.",
+      "searchEmptyTitle": "Ештеңе табылмады",
+      "searchEmptyDescription": "Іздеу сұрауын өзгертіп көріңіз.",
+      "loadError": "Серіктестер тізімін жүктеу мүмкін болмады.",
+      "retry": "Қайталау",
+      "columns": {
+        "id": "ID",
+        "partner": "Серіктес",
+        "registeredAt": "Тіркелген күні"
+      }
     }
   }
 }

@@ -205,6 +205,25 @@
         "repeatPlaceholder": "Повторите новый пароль",
         "change": "Изменить пароль"
       }
+    },
+    "partners": {
+      "title": "Личные партнёры",
+      "description": "Ваши лично приглашённые партнёры.",
+      "total": "Всего: {count}",
+      "searchPlaceholder": "Имя, фамилия или ID",
+      "clearSearch": "Очистить поиск",
+      "searchResult": "По запросу «{query}» найдено: {count}",
+      "emptyTitle": "Партнёров пока нет",
+      "emptyDescription": "Ваши лично приглашённые партнёры появятся здесь.",
+      "searchEmptyTitle": "Ничего не найдено",
+      "searchEmptyDescription": "Попробуйте изменить поисковый запрос.",
+      "loadError": "Не удалось загрузить список партнёров.",
+      "retry": "Повторить",
+      "columns": {
+        "id": "ID",
+        "partner": "Партнёр",
+        "registeredAt": "Дата регистрации"
+      }
     }
   }
 }

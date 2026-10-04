@@ -48,7 +48,7 @@ export function OfficeTopbar({
   const [isIdCopied, setIsIdCopied] = useState(false);
 
   const fullName = `${user.firstName} ${user.lastName}`.trim();
-  const t = useTranslations("office.topbar")
+  const t = useTranslations('office.topbar');
 
   const handleAction = async (key: Key): Promise<void> => {
     switch (key) {
@@ -272,7 +272,7 @@ export function OfficeTopbar({
               >
                 <Dropdown.Item
                   id="balance"
-                  textValue={t("balance")}
+                  textValue={t('balance')}
                   className="
                     transition-colors duration-150
                     hover:bg-brand-action-soft
@@ -287,7 +287,7 @@ export function OfficeTopbar({
                       justify-between gap-4
                     "
                   >
-                    <span>{t("balance")}</span>
+                    <span>{t('balance')}</span>
 
                     <span className="font-semibold">
                       {formatBalance(user.balance)}
@@ -297,7 +297,7 @@ export function OfficeTopbar({
 
                 <Dropdown.Item
                   id="settings"
-                  textValue={t("settings")}
+                  textValue={t('settings')}
                   className="
                     transition-colors duration-150
                     hover:bg-brand-action-soft
@@ -305,7 +305,7 @@ export function OfficeTopbar({
                 >
                   <Settings size={19} strokeWidth={1.8} />
 
-                  <Label>{t("settings")}</Label>
+                  <Label>{t('settings')}</Label>
                 </Dropdown.Item>
               </Dropdown.Menu>
 
@@ -324,10 +324,14 @@ export function OfficeTopbar({
                   void handleAction(key);
                 }}
               >
-                <Dropdown.Item id="logout" textValue={t("exit")} variant="danger">
+                <Dropdown.Item
+                  id="logout"
+                  textValue={t('exit')}
+                  variant="danger"
+                >
                   <LogOut size={19} strokeWidth={1.8} />
 
-                  <Label>{isLoggingOut ? 'Выход...' : t("exit")}</Label>
+                  <Label>{isLoggingOut ? 'Выход...' : t('exit')}</Label>
                 </Dropdown.Item>
               </Dropdown.Menu>
             </Dropdown.Popover>

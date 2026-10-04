@@ -31,7 +31,7 @@ export function TreeToolbar({
   onReset,
 }: TreeToolbarProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const t = useTranslations("office.tree")
+  const t = useTranslations('office.tree');
 
   const [query, setQuery] = useState('');
   const [isResultsOpen, setIsResultsOpen] = useState(false);
@@ -144,7 +144,7 @@ export function TreeToolbar({
           <input
             type="text"
             value={query}
-            placeholder={t("search")}
+            placeholder={t('search')}
             autoComplete="off"
             aria-label="Поиск партнёра"
             onChange={(event) => {
@@ -247,7 +247,7 @@ export function TreeToolbar({
       >
         <RotateCcw size={17} strokeWidth={1.8} />
 
-        <span className="hidden sm:inline">{t("myTree")}</span>
+        <span className="hidden sm:inline">{t('myTree')}</span>
       </button>
     </div>
   );

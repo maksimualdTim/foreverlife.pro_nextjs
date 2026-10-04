@@ -23,7 +23,7 @@ import {
 import { useTranslations } from 'next-intl';
 
 export function ChangePasswordForm() {
-  const t = useTranslations("office.settings.password")
+  const t = useTranslations('office.settings.password');
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const [requestError, setRequestError] = useState<string | null>(null);
@@ -109,7 +109,7 @@ export function ChangePasswordForm() {
               sm:text-lg
             "
           >
-            {t("title")}
+            {t('title')}
           </h2>
 
           <p
@@ -120,7 +120,7 @@ export function ChangePasswordForm() {
               text-default-500
             "
           >
-            {t("description")}
+            {t('description')}
           </p>
         </div>
       </div>
@@ -143,8 +143,8 @@ export function ChangePasswordForm() {
             >
               <PasswordField<ChangePasswordFormValues>
                 name="currentPassword"
-                label={t("current")}
-                placeholder={t("currentPlaceholder")}
+                label={t('current')}
+                placeholder={t('currentPlaceholder')}
                 autoComplete="current-password"
                 showPasswordLabel="Показать пароль"
                 hidePasswordLabel="Скрыть пароль"
@@ -152,8 +152,8 @@ export function ChangePasswordForm() {
 
               <PasswordField<ChangePasswordFormValues>
                 name="newPassword"
-                label={t("new")}
-                placeholder={t("newPlaceholder")}
+                label={t('new')}
+                placeholder={t('newPlaceholder')}
                 autoComplete="new-password"
                 showPasswordLabel="Показать пароль"
                 hidePasswordLabel="Скрыть пароль"
@@ -163,8 +163,8 @@ export function ChangePasswordForm() {
 
               <PasswordField<ChangePasswordFormValues>
                 name="passwordConfirmation"
-                label={t("repeat")}
-                placeholder={t("repeatPlaceholder")}
+                label={t('repeat')}
+                placeholder={t('repeatPlaceholder')}
                 autoComplete="new-password"
                 showPasswordLabel="Показать пароль"
                 hidePasswordLabel="Скрыть пароль"
@@ -252,7 +252,7 @@ export function ChangePasswordForm() {
                 <>
                   {isPending && <Spinner size="sm" color="current" />}
 
-                  {isPending ? 'Сохранение...' : t("change")}
+                  {isPending ? 'Сохранение...' : t('change')}
                 </>
               )}
             </Button>

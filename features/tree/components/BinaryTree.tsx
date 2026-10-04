@@ -11,7 +11,7 @@ import { useCurrentUser } from '@/features/office/hooks/useCurrentUser';
 
 export function BinaryTree() {
   const { user, isLoading: isUserLoading } = useCurrentUser();
-  const t = useTranslations("office.tree")
+  const t = useTranslations('office.tree');
 
   const {
     rootNode,
@@ -53,11 +53,9 @@ export function BinaryTree() {
   return (
     <section className="flex min-h-0 flex-1 flex-col">
       <div className="mb-6">
-        <h1 className="text-2xl font-semibold text-foreground">{t("title")}</h1>
+        <h1 className="text-2xl font-semibold text-foreground">{t('title')}</h1>
 
-        <p className="mt-1 text-sm text-default-500">
-          {t("description")}
-        </p>
+        <p className="mt-1 text-sm text-default-500">{t('description')}</p>
       </div>
 
       <div
@@ -128,12 +126,12 @@ type TreeErrorStateProps = {
 };
 
 function TreeErrorState({ message }: TreeErrorStateProps) {
-  const t = useTranslations("office.tree")
+  const t = useTranslations('office.tree');
   return (
     <div className="flex h-full min-h-[500px] items-center justify-center px-6">
       <div className="max-w-md text-center">
         <p className="text-base font-semibold text-foreground">
-          {t("loadTreeError")}
+          {t('loadTreeError')}
         </p>
 
         <p className="mt-2 text-sm text-default-500">{message}</p>
@@ -143,17 +141,15 @@ function TreeErrorState({ message }: TreeErrorStateProps) {
 }
 
 function TreeEmptyState() {
-  const t = useTranslations("office.tree")
+  const t = useTranslations('office.tree');
   return (
     <div className="flex h-full min-h-[500px] items-center justify-center px-6">
       <div className="max-w-md text-center">
         <p className="text-base font-semibold text-foreground">
-          {t("notFound")}
+          {t('notFound')}
         </p>
 
-        <p className="mt-2 text-sm text-default-500">
-          {t("noData")}
-        </p>
+        <p className="mt-2 text-sm text-default-500">{t('noData')}</p>
       </div>
     </div>
   );
