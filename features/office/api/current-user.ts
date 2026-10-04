@@ -1,12 +1,13 @@
 import { api } from '@/api/client';
 
-import type { CurrentUser } from '../types';
+import type { CurrentUser, OfficeRole } from '../types';
 
 type CurrentUserResponse = {
   first_name: string;
   last_name: string;
   public_id: string;
   phone: string;
+  role: OfficeRole;
   balance: number;
 };
 export const CURRENT_USER_KEY = '/api/v1/users/me';
@@ -20,7 +21,6 @@ export async function getCurrentUser(): Promise<CurrentUser> {
     publicId: user.public_id,
     phone: user.phone,
     balance: user.balance,
-
-    avatarUrl: null,
+    role: user.role,
   };
 }

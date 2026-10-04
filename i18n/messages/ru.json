@@ -118,7 +118,25 @@
       "settings": "Настройки",
       "exit": "Выйти"
     },
+    "mobileNavigation": {
+      "navigation": "Основная навигация",
+      "home": "Главная",
+      "store": "Магазин",
+      "team": "Команда",
+      "finance": "Финансы",
+      "users": "Пользователи",
+      "statistics": "Статистика",
+      "more": "Ещё",
+      "close": "Закрыть",
+      "sections": "Разделы",
+      "logout": "Выйти",
+      "loggingOut": "Выход..."
+    },
     "navigation": {
+      "home": "Главная",
+      "users": "Пользователи",
+      "statistics": "Статистика",
+      "finance": "Финансы",
       "menu": "Меню",
       "expectedPayouts": "Ожидаемые выплаты",
       "balance": "Баланс",

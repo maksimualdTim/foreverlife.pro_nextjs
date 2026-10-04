@@ -2,6 +2,9 @@
 
 import { type Key, useState } from 'react';
 
+import Image from 'next/image';
+import Link from 'next/link';
+
 import { useRouter } from 'next/navigation';
 
 import { Dropdown, Label, Separator } from '@heroui/react';
@@ -11,53 +14,51 @@ import {
   ChevronDown,
   Copy,
   LogOut,
-  Menu,
   Settings,
   WalletCards,
 } from 'lucide-react';
-import { LanguageSwitcher } from '@/i18n/components/LanguageSwitcher';
-import { NotificationBell } from '@/features/notifications/components/NotificationBell';
-import { CurrentUser } from '../types';
+
 import { useTranslations } from 'next-intl';
+
+import { LanguageSwitcher } from '@/i18n/components/LanguageSwitcher';
+
+import { NotificationBell } from '@/features/notifications/components/NotificationBell';
+
+import type { CurrentUser } from '../types';
 
 type OfficeTopbarProps = {
   user: CurrentUser;
+
   onLogout?: () => void | Promise<void>;
-  onMenuOpen: () => void;
+
   isLoggingOut?: boolean;
 };
-
-function formatBalance(balance?: number | null): string {
-  if (balance === undefined || balance === null) {
-    return '0 у.е.';
-  }
-
-  return `${balance.toLocaleString('ru-RU')} у.е.`;
-}
 
 export function OfficeTopbar({
   user,
   onLogout,
-  onMenuOpen,
   isLoggingOut = false,
 }: OfficeTopbarProps) {
   const router = useRouter();
+
+  const t = useTranslations('office.topbar');
 
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
 
   const [isIdCopied, setIsIdCopied] = useState(false);
 
   const fullName = `${user.firstName} ${user.lastName}`.trim();
-  const t = useTranslations('office.topbar');
 
   const handleAction = async (key: Key): Promise<void> => {
     switch (key) {
       case 'balance':
         router.push('/office/balance');
+
         return;
 
       case 'settings':
         router.push('/office/settings');
+
         return;
 
       case 'logout':
@@ -66,14 +67,12 @@ export function OfficeTopbar({
         }
 
         await onLogout?.();
-        return;
 
-      default:
         return;
     }
   };
 
-  const handleCopyPublicId = async (): Promise<void> => {
+  const handleCopyPublicId = async () => {
     if (!user.publicId) {
       return;
     }
@@ -90,252 +89,231 @@ export function OfficeTopbar({
   return (
     <header
       className="
-        sticky top-0 z-30
-        h-[88px]
-        border-b border-default-200
+        sticky
+        top-0
+        z-30
+
+        h-[72px]
+
+        border-b
+        border-default-200
         bg-background
+
+        lg:h-[88px]
       "
     >
       <div
         className="
-          flex h-full
+          flex
+          h-full
           items-center
           justify-between
-          gap-3
           px-4
+
           sm:px-5
           lg:justify-end
           lg:px-8
         "
       >
-        {/* Mobile menu */}
-        <button
-          type="button"
-          aria-label="Открыть меню"
-          onClick={onMenuOpen}
-          className="
-            inline-flex size-11
-            shrink-0
-            items-center justify-center
-            rounded-xl
-            text-brand-action
-            transition-colors duration-200
-            hover:bg-brand-action-soft
-            focus-visible:outline-none
-            focus-visible:ring-2
-            focus-visible:ring-brand-action
-            lg:hidden
-          "
-        >
-          <Menu size={23} strokeWidth={1.8} />
-        </button>
+        {/* Mobile brand */}
+        <Link href="/office" className="lg:hidden">
+          <Image
+            src="/logo/logo.svg"
+            alt="Forever Life"
+            width={120}
+            height={40}
+            priority
+            className="
+              h-auto
+              w-[118px]
+            "
+          />
+        </Link>
+
         <div
           className="
-    ml-auto
-    flex min-w-0
-    items-center
-    gap-1
-  "
+            ml-auto
+            flex
+            items-center
+            gap-1
+          "
         >
           {/* Desktop language */}
-          <div className="hidden sm:block">
+          <div className="hidden lg:block">
             <LanguageSwitcher variant="topbar" />
           </div>
 
+          {/* All screen sizes */}
           <NotificationBell />
-          {/* User dropdown */}
-          <Dropdown isOpen={isUserMenuOpen} onOpenChange={setIsUserMenuOpen}>
-            <Dropdown.Trigger
-              className={[
-                'flex min-w-0 items-center gap-2',
-                'rounded-xl px-2 py-2',
-                'outline-none',
-                'transition-colors duration-200',
 
-                isUserMenuOpen
-                  ? 'bg-brand-action-soft'
-                  : 'hover:bg-brand-action-soft/70',
+          {/* Desktop user only */}
+          <div className="hidden lg:block">
+            <Dropdown isOpen={isUserMenuOpen} onOpenChange={setIsUserMenuOpen}>
+              <Dropdown.Trigger
+                className={[
+                  'flex min-w-0 items-center gap-2',
+                  'rounded-xl px-2 py-2',
+                  'outline-none',
+                  'transition-colors duration-200',
 
-                'focus-visible:ring-2',
-                'focus-visible:ring-brand-action',
-              ].join(' ')}
-            >
-              <OfficeUserAvatar />
-
-              {/* Do not hide on mobile */}
-              <span
-                className="
-                min-w-0
-                max-w-[150px]
-                text-left
-                sm:max-w-[220px]
-              "
+                  isUserMenuOpen
+                    ? 'bg-brand-action-soft'
+                    : 'hover:bg-brand-action-soft/70',
+                ].join(' ')}
               >
+                <OfficeUserAvatar />
+
                 <span
                   className="
-                  block truncate
-                  text-sm
-                  font-semibold
-                  text-default-800
-                "
+                    min-w-0
+                    max-w-[220px]
+                    text-left
+                  "
                 >
-                  {fullName}
+                  <span
+                    className="
+                      block
+                      truncate
+                      text-sm
+                      font-semibold
+                      text-default-800
+                    "
+                  >
+                    {fullName}
+                  </span>
                 </span>
-              </span>
 
-              <ChevronDown
-                size={17}
-                strokeWidth={1.8}
-                className={[
-                  'shrink-0 text-default-500',
-                  'transition-transform duration-200',
-                  isUserMenuOpen ? 'rotate-180' : 'rotate-0',
-                ].join(' ')}
-              />
-            </Dropdown.Trigger>
+                <ChevronDown
+                  size={17}
+                  strokeWidth={1.8}
+                  className={[
+                    'shrink-0 text-default-500',
+                    'transition-transform duration-200',
 
-            <Dropdown.Popover
-              placement="bottom end"
-              className="
-              min-w-[280px]
-              rounded-2xl
-              border border-default-200
-              bg-background
-              p-2
-              shadow-lg
-            "
-            >
-              {/* Not a Dropdown.Item intentionally */}
-              <div className="px-2 py-2">
-                <div className="font-semibold text-default-800">{fullName}</div>
+                    isUserMenuOpen ? 'rotate-180' : '',
+                  ].join(' ')}
+                />
+              </Dropdown.Trigger>
 
-                {user.publicId && (
+              <Dropdown.Popover
+                placement="bottom end"
+                className="
+                  min-w-[280px]
+                  rounded-2xl
+                  border
+                  border-default-200
+                  bg-background
+                  p-2
+                  shadow-lg
+                "
+              >
+                <div className="px-2 py-2">
                   <div
                     className="
-                    mt-1
-                    flex items-center gap-1.5
-                    text-xs text-default-500
-                  "
+                      font-semibold
+                      text-default-800
+                    "
                   >
-                    <span>ID: {user.publicId}</span>
+                    {fullName}
+                  </div>
 
-                    <button
-                      type="button"
-                      aria-label="Скопировать ID"
-                      title={isIdCopied ? 'Скопировано' : 'Скопировать ID'}
-                      onClick={(event) => {
-                        event.stopPropagation();
-
-                        void handleCopyPublicId();
-                      }}
+                  {user.publicId && (
+                    <div
                       className="
-                      inline-flex size-6
-                      items-center justify-center
-                      rounded-md
-                      text-default-400
-                      transition-colors duration-150
-                      hover:bg-brand-action-soft
-                      hover:text-brand-action
-                      focus-visible:outline-none
-                      focus-visible:ring-2
-                      focus-visible:ring-brand-action
-                    "
+                        mt-1
+                        flex
+                        items-center
+                        gap-1.5
+                        text-xs
+                        text-default-500
+                      "
                     >
-                      {isIdCopied ? (
-                        <Check
-                          size={14}
-                          strokeWidth={2}
-                          className="text-brand-teal"
-                        />
-                      ) : (
-                        <Copy size={14} strokeWidth={1.8} />
-                      )}
-                    </button>
-                  </div>
-                )}
+                      <span>ID: {user.publicId}</span>
 
-                {user.phone && (
-                  <div className="mt-1 text-xs text-default-500">
-                    {user.phone}
-                  </div>
-                )}
-              </div>
+                      <button
+                        type="button"
+                        onClick={(event) => {
+                          event.stopPropagation();
 
-              <Separator />
+                          void handleCopyPublicId();
+                        }}
+                        className="
+                          inline-flex
+                          size-6
+                          items-center
+                          justify-center
+                          rounded-md
+                          text-default-400
 
-              {/* Main user actions */}
-              <Dropdown.Menu
-                aria-label="Меню пользователя"
-                onAction={(key) => {
-                  void handleAction(key);
-                }}
-              >
-                <Dropdown.Item
-                  id="balance"
-                  textValue={t('balance')}
-                  className="
-                    transition-colors duration-150
-                    hover:bg-brand-action-soft
-                  "
+                          hover:bg-brand-action-soft
+                          hover:text-brand-action
+                        "
+                      >
+                        {isIdCopied ? (
+                          <Check size={14} className="text-brand-teal" />
+                        ) : (
+                          <Copy size={14} />
+                        )}
+                      </button>
+                    </div>
+                  )}
+
+                  {user.phone && (
+                    <div
+                      className="
+                        mt-1
+                        text-xs
+                        text-default-500
+                      "
+                    >
+                      {user.phone}
+                    </div>
+                  )}
+                </div>
+
+                <Separator />
+
+                <Dropdown.Menu
+                  aria-label="Меню пользователя"
+                  onAction={(key) => {
+                    void handleAction(key);
+                  }}
                 >
-                  <WalletCards size={19} strokeWidth={1.8} />
+                  <Dropdown.Item id="balance" textValue={t('balance')}>
+                    <WalletCards size={19} strokeWidth={1.8} />
 
-                  <Label
-                    className="
-                      flex min-w-0 flex-1
-                      items-center
-                      justify-between gap-4
-                    "
+                    <Label>{t('balance')}</Label>
+                  </Dropdown.Item>
+
+                  <Dropdown.Item id="settings" textValue={t('settings')}>
+                    <Settings size={19} strokeWidth={1.8} />
+
+                    <Label>{t('settings')}</Label>
+                  </Dropdown.Item>
+                </Dropdown.Menu>
+
+                <Separator />
+
+                <Dropdown.Menu
+                  aria-label="Выход"
+                  disabledKeys={isLoggingOut ? ['logout'] : []}
+                  onAction={(key) => {
+                    void handleAction(key);
+                  }}
+                >
+                  <Dropdown.Item
+                    id="logout"
+                    textValue={t('exit')}
+                    variant="danger"
                   >
-                    <span>{t('balance')}</span>
+                    <LogOut size={19} strokeWidth={1.8} />
 
-                    <span className="font-semibold">
-                      {formatBalance(user.balance)}
-                    </span>
-                  </Label>
-                </Dropdown.Item>
-
-                <Dropdown.Item
-                  id="settings"
-                  textValue={t('settings')}
-                  className="
-                    transition-colors duration-150
-                    hover:bg-brand-action-soft
-                  "
-                >
-                  <Settings size={19} strokeWidth={1.8} />
-
-                  <Label>{t('settings')}</Label>
-                </Dropdown.Item>
-              </Dropdown.Menu>
-
-              {/* Mobile language switcher */}
-              <div className="sm:hidden">
-                <LanguageSwitcher variant="menu" />
-              </div>
-
-              <Separator />
-
-              {/* Logout */}
-              <Dropdown.Menu
-                aria-label="Выход из аккаунта"
-                disabledKeys={isLoggingOut ? ['logout'] : []}
-                onAction={(key) => {
-                  void handleAction(key);
-                }}
-              >
-                <Dropdown.Item
-                  id="logout"
-                  textValue={t('exit')}
-                  variant="danger"
-                >
-                  <LogOut size={19} strokeWidth={1.8} />
-
-                  <Label>{isLoggingOut ? 'Выход...' : t('exit')}</Label>
-                </Dropdown.Item>
-              </Dropdown.Menu>
-            </Dropdown.Popover>
-          </Dropdown>
+                    <Label>{isLoggingOut ? 'Выход...' : t('exit')}</Label>
+                  </Dropdown.Item>
+                </Dropdown.Menu>
+              </Dropdown.Popover>
+            </Dropdown>
+          </div>
         </div>
       </div>
     </header>
@@ -346,15 +324,16 @@ function OfficeUserAvatar() {
   return (
     <span
       className="
-        flex size-11
+        flex
+        size-11
         shrink-0
-        items-center justify-center
+        items-center
+        justify-center
         rounded-full
         bg-brand-action-soft
       "
     >
       <svg viewBox="0 0 56 56" width="36" height="36" aria-hidden="true">
-        {/* Head */}
         <circle
           cx="28"
           cy="19"
@@ -363,7 +342,6 @@ function OfficeUserAvatar() {
           opacity="0.6"
         />
 
-        {/* Body */}
         <path
           d="
             M 11 47

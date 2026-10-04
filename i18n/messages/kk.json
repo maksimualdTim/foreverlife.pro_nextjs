@@ -97,7 +97,25 @@
       "settings": "Баптаулар",
       "exit": "Шығу"
     },
+    "mobileNavigation": {
+      "navigation": "Негізгі навигация",
+      "home": "Басты бет",
+      "store": "Дүкен",
+      "team": "Команда",
+      "finance": "Қаржы",
+      "users": "Пайдаланушылар",
+      "statistics": "Статистика",
+      "more": "Тағы",
+      "close": "Жабу",
+      "sections": "Бөлімдер",
+      "logout": "Шығу",
+      "loggingOut": "Шығу..."
+    },
     "navigation": {
+      "home": "Басты бет",
+      "users": "Пайдаланушылар",
+      "statistics": "Статистика",
+      "finance": "Қаржы",
       "menu": "Мәзір",
       "expectedPayouts": "Күтілетін төлемдер",
       "balance": "Баланс",

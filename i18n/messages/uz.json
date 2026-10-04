@@ -98,7 +98,25 @@
       "settings": "Sozlamalar",
       "exit": "Chiqish"
     },
+    "mobileNavigation": {
+      "navigation": "Asosiy navigatsiya",
+      "home": "Bosh sahifa",
+      "store": "Do‘kon",
+      "team": "Jamoa",
+      "finance": "Moliya",
+      "users": "Foydalanuvchilar",
+      "statistics": "Statistika",
+      "more": "Yana",
+      "close": "Yopish",
+      "sections": "Bo‘limlar",
+      "logout": "Chiqish",
+      "loggingOut": "Chiqilmoqda..."
+    },
     "navigation": {
+      "home": "Bosh sahifa",
+      "users": "Foydalanuvchilar",
+      "statistics": "Statistika",
+      "finance": "Moliya",
       "menu": "Menyu",
       "expectedPayouts": "Kutilayotgan to‘lovlar",
       "balance": "Balans",

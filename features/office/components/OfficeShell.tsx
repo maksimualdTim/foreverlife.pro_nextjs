@@ -4,18 +4,21 @@ import { type ReactNode, useCallback, useState } from 'react';
 
 import { logout } from '@/features/auth/api/auth';
 
+import { useCurrentUser } from '../hooks/useCurrentUser';
+
 import { OfficeSidebar } from './OfficeSidebar';
 
 import { OfficeTopbar } from './OfficeTopbar';
-import { useCurrentUser } from '../hooks/useCurrentUser';
+
+import { OfficeMobileNavigation } from './OfficeMobileNavigation';
+
+import type { OfficeRole } from '../types';
 
 type OfficeShellProps = {
   children: ReactNode;
 };
 
 export function OfficeShell({ children }: OfficeShellProps) {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const { user, error, isLoading } = useCurrentUser();
@@ -30,13 +33,6 @@ export function OfficeShell({ children }: OfficeShellProps) {
     try {
       await logout();
 
-      /*
-       * Full navigation is intentional.
-       *
-       * It removes all client-side state and ensures
-       * protected layouts/pages are rebuilt without
-       * the old authenticated session.
-       */
       window.location.replace('/signin');
     } catch (error) {
       setIsLoggingOut(false);
@@ -45,34 +41,71 @@ export function OfficeShell({ children }: OfficeShellProps) {
     }
   }, [isLoggingOut]);
 
-  if (isLoading || !user) {
-    return;
+  if (isLoading) {
+    return null;
   }
+
   if (error) {
-    return;
+    return null;
   }
+
+  if (!user) {
+    return null;
+  }
+
+  /**
+   * Temporary fallback.
+   *
+   * Later:
+   *
+   * const role = user.role;
+   */
+  const role: OfficeRole = user.role ?? 'partner';
 
   return (
-    <div className="min-h-screen bg-default-50">
-      <OfficeSidebar
-        isMobileOpen={isMobileMenuOpen}
-        onMobileClose={() => {
-          setIsMobileMenuOpen(false);
-        }}
-      />
+    <div
+      className="
+        min-h-screen
+        bg-default-50
+      "
+    >
+      <OfficeSidebar role={role} />
 
-      <div className="min-h-screen lg:pl-[296px]">
+      <div
+        className="
+          min-h-screen
+          lg:pl-[296px]
+        "
+      >
         <OfficeTopbar
           user={user}
           isLoggingOut={isLoggingOut}
           onLogout={handleLogout}
-          onMenuOpen={() => {
-            setIsMobileMenuOpen(true);
-          }}
         />
 
-        <main className="px-4 py-6 sm:px-6 lg:px-7">{children}</main>
+        <main
+          className="
+            px-4
+            py-6
+
+            pb-[calc(96px+env(safe-area-inset-bottom))]
+
+            sm:px-6
+
+            lg:px-7
+            lg:pb-7
+          "
+        >
+          {children}
+        </main>
       </div>
+
+      <OfficeMobileNavigation
+        role={role}
+        user={user}
+        isLoggingOut={isLoggingOut}
+        onLogout={handleLogout}
+      />
     </div>
   );
 }
