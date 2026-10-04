@@ -5,12 +5,13 @@ import { PartnerDetailsModal } from './PartnerDetailsModal';
 import { TreeCanvas } from './TreeCanvas';
 import { TreeLoading } from './TreeLoading';
 import { TreeToolbar } from './TreeToolbar';
-
+import { useTranslations } from 'next-intl';
 import { useBinaryTree } from '../hooks/useBinaryTree';
 import { useCurrentUser } from '@/features/office/hooks/useCurrentUser';
 
 export function BinaryTree() {
   const { user, isLoading: isUserLoading } = useCurrentUser();
+  const t = useTranslations("office.tree")
 
   const {
     rootNode,
@@ -52,10 +53,10 @@ export function BinaryTree() {
   return (
     <section className="flex min-h-0 flex-1 flex-col">
       <div className="mb-6">
-        <h1 className="text-2xl font-semibold text-foreground">Дерево</h1>
+        <h1 className="text-2xl font-semibold text-foreground">{t("title")}</h1>
 
         <p className="mt-1 text-sm text-default-500">
-          Управление бинарной структурой партнёров
+          {t("description")}
         </p>
       </div>
 
@@ -127,11 +128,12 @@ type TreeErrorStateProps = {
 };
 
 function TreeErrorState({ message }: TreeErrorStateProps) {
+  const t = useTranslations("office.tree")
   return (
     <div className="flex h-full min-h-[500px] items-center justify-center px-6">
       <div className="max-w-md text-center">
         <p className="text-base font-semibold text-foreground">
-          Не удалось загрузить дерево
+          {t("loadTreeError")}
         </p>
 
         <p className="mt-2 text-sm text-default-500">{message}</p>
@@ -141,15 +143,16 @@ function TreeErrorState({ message }: TreeErrorStateProps) {
 }
 
 function TreeEmptyState() {
+  const t = useTranslations("office.tree")
   return (
     <div className="flex h-full min-h-[500px] items-center justify-center px-6">
       <div className="max-w-md text-center">
         <p className="text-base font-semibold text-foreground">
-          Дерево не найдено
+          {t("notFound")}
         </p>
 
         <p className="mt-2 text-sm text-default-500">
-          Данные для отображения дерева отсутствуют.
+          {t("noData")}
         </p>
       </div>
     </div>

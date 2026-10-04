@@ -93,6 +93,11 @@
   "sponsorNotFound": "Hamkorlar topilmadi",
   "sponsorClear": "Homiyni o‘zgartirish",
   "office": {
+    "topbar": {
+      "balance": "Balans",
+      "settings": "Sozlamalar",
+      "exit": "Chiqish"
+    },
     "navigation": {
       "menu": "Menyu",
       "expectedPayouts": "Kutilayotgan to‘lovlar",
@@ -119,6 +124,21 @@
       "emptyDescription": "Hisobingizga oid muhim bildirishnomalar shu yerda paydo bo‘ladi.",
       "end": "Barcha bildirishnomalar yuklandi"
     },
+    "tree": {
+      "title": "Daraxt",
+      "description": "Hamkorlarning binar tuzilmasini boshqarish",
+      "search": "Ism, ID yoki telefon raqami bo'yicha qidirish",
+      "myTree": "Mening daraxtim",
+      "leftBranch": "Chap tarmoq",
+      "rightBranch": "O'ng tarmoq",
+      "status": "Status",
+      "sponsor": "Sponsor ID",
+      "regDate": "Ro'yxatdan o'tgan sana",
+      "close": "Yopish",
+      "loadTreeError": "Daraxtni yuklab bo'lmadi",
+      "notFound": "Daraxt topilmadi",
+      "noData": "Daraxtni ko'rsatish uchun ma'lumotlar mavjud emas."
+    },
     "status": {
       "title": "Status",
       "description": "Keyingi statuslarga erishish uchun talablarning bajarilishini kuzating.",
@@ -139,16 +159,31 @@
       "currentGoal": "Joriy maqsad",
       "locked": "Yopiq",
       "ranks": {
-        "partner": "Partner",
-        "leader": "Leader",
-        "bronze": "Bronze",
-        "silver": "Silver",
-        "gold": "Gold",
-        "platinum": "Platinum",
-        "ruby": "Ruby",
-        "emerald": "Emerald",
+        "partner": "Hamkor",
+        "leader": "Lider",
+        "bronze": "Bronza",
+        "silver": "Kumush",
+        "gold": "Oltin",
+        "platinum": "Platina",
+        "ruby": "Yoqut",
+        "emerald": "Zumrad",
         "brilliant": "Brilliant",
         "prime": "Prime"
+      }
+    },
+    "settings": {
+      "title": "Sozlamalar",
+      "description": "Akkaunt xavfsizligini boshqarish",
+      "password": {
+        "title": "Parolni o'zgartirish",
+        "description": "Joriy parolni kiriting va akkauntingiz uchun yangi parol o'rnating.",
+        "current": "Joriy parol",
+        "currentPlaceholder": "Joriy parolni kiriting",
+        "new": "Yangi parol",
+        "newPlaceholder": "Yangi parolni kiriting",
+        "repeat": "Yangi parolni tasdiqlang",
+        "repeatPlaceholder": "Yangi parolni takrorlang",
+        "change": "Parolni o'zgartirish"
       }
     }
   }

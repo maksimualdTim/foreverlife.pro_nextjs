@@ -14,6 +14,7 @@ import { Modal, Separator } from '@heroui/react';
 import type { PartnerTreeNode } from '../types';
 import getStatusIconUrl from '../lib/getStatusIconUrl';
 import { PartnerStatusCode } from '@/features/partner-status/types';
+import { useTranslations } from 'next-intl';
 
 type PartnerDetailsModalProps = {
   partner: PartnerTreeNode | null;
@@ -55,6 +56,7 @@ export function PartnerDetailsModal({
   if (!partner) {
     return null;
   }
+  const t = useTranslations("office.tree")
 
   const fullName = getFullName(partner);
 
@@ -100,9 +102,9 @@ export function PartnerDetailsModal({
 
             <Modal.Body className="px-6 py-5">
               <div className="grid grid-cols-2 gap-3">
-                <VolumeCard label="Левая ветка" value={partner.leftVolume} />
+                <VolumeCard label={t("leftBranch")} value={partner.leftVolume} />
 
-                <VolumeCard label="Правая ветка" value={partner.rightVolume} />
+                <VolumeCard label={t("rightBranch")} value={partner.rightVolume} />
               </div>
 
               <Separator className="my-5" />
@@ -123,7 +125,7 @@ export function PartnerDetailsModal({
 
                 <DetailsRow
                   icon={Network}
-                  label="Спонсор ID"
+                  label={t("sponsor")}
                   value={
                     partner.sponsorPublicId !== null
                       ? String(partner.sponsorPublicId)
@@ -133,7 +135,7 @@ export function PartnerDetailsModal({
 
                 <DetailsRow
                   icon={CalendarDays}
-                  label="Дата регистрации"
+                  label={t("regDate")}
                   value={formatDate(partner.registeredAt)}
                 />
               </div>
@@ -158,7 +160,7 @@ export function PartnerDetailsModal({
                   focus-visible:ring-offset-2
                 "
               >
-                Закрыть
+                {t("close")}
               </button>
             </Modal.Footer>
           </Modal.Dialog>

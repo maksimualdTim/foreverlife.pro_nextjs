@@ -113,6 +113,11 @@
   "sponsorNotFound": "Партнёры не найдены",
   "sponsorClear": "Изменить спонсора",
   "office": {
+    "topbar": {
+      "balance": "Баланс",
+      "settings": "Настройки",
+      "exit": "Выйти"
+    },
     "navigation": {
       "menu": "Меню",
       "expectedPayouts": "Ожидаемые выплаты",
@@ -139,6 +144,21 @@
       "emptyDescription": "Здесь будут появляться важные уведомления вашего аккаунта.",
       "end": "Все уведомления загружены"
     },
+    "tree": {
+      "title": "Дерево",
+      "description": "Управление бинарной структурой партнёров",
+      "search": "Поиск по имени, ID или номеру телефона",
+      "myTree": "Моё дерево",
+      "leftBranch": "Левая ветка",
+      "rightBranch": "Правая ветка",
+      "status": "Статус",
+      "sponsor": "Спонсор ID",
+      "regDate": "Дата регистрации",
+      "close": "Закрыть",
+      "loadTreeError": "Не удалось загрузить дерево",
+      "notFound": "Дерево не найдено",
+      "noData": "Данные для отображения дерева отсутствуют."
+    },
     "status": {
       "title": "Статус",
       "description": "Отслеживайте выполнение требований для достижения следующих статусов.",
@@ -159,16 +179,31 @@
       "currentGoal": "Текущая цель",
       "locked": "Закрыто",
       "ranks": {
-        "partner": "Partner",
-        "leader": "Leader",
-        "bronze": "Bronze",
-        "silver": "Silver",
-        "gold": "Gold",
-        "platinum": "Platinum",
-        "ruby": "Ruby",
-        "emerald": "Emerald",
-        "brilliant": "Brilliant",
-        "prime": "Prime"
+        "partner": "Партнер",
+        "leader": "Лидер",
+        "bronze": "Бронза",
+        "silver": "Серебро",
+        "gold": "Золото",
+        "platinum": "Платина",
+        "ruby": "Рубин",
+        "emerald": "Изумруд",
+        "brilliant": "Бриллиант",
+        "prime": "Прайм"
+      }
+    },
+    "settings": {
+      "title": "Настройки",
+      "description": "Управление безопасностью аккаунта",
+      "password": {
+        "title": "Смена пароля",
+        "description": "Введите текущий пароль и задайте новый пароль для вашего аккаунта.",
+        "current": "Текущий пароль",
+        "currentPlaceholder": "Введите текущий пароль",
+        "new": "Новый пароль",
+        "newPlaceholder": "Введите новый пароль",
+        "repeat": "Подтвердите новый пароль",
+        "repeatPlaceholder": "Повторите новый пароль",
+        "change": "Изменить пароль"
       }
     }
   }

@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 
 import { ChangePasswordForm } from '@/features/settings/components/ChangePasswordForm';
+import { useTranslations } from 'next-intl';
 
 export const metadata: Metadata = {
   title: 'Настройки — Forever Life',
 };
 
 export default function SettingsPage() {
+  const t = useTranslations("office.settings")
   return (
     <section
       className="
@@ -23,7 +25,7 @@ export default function SettingsPage() {
             text-foreground
           "
         >
-          Настройки
+          {t("title")}
         </h1>
 
         <p
@@ -33,7 +35,7 @@ export default function SettingsPage() {
             text-default-500
           "
         >
-          Управление безопасностью аккаунта
+          {t("description")}
         </p>
       </div>
 

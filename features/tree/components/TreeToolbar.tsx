@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { RotateCcw, Search, UserRound, X } from 'lucide-react';
 
 import type { TreeSearchResult } from '../types';
+import { useTranslations } from 'next-intl';
 
 type TreeToolbarProps = {
   searchResults: TreeSearchResult[];
@@ -30,6 +31,7 @@ export function TreeToolbar({
   onReset,
 }: TreeToolbarProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const t = useTranslations("office.tree")
 
   const [query, setQuery] = useState('');
   const [isResultsOpen, setIsResultsOpen] = useState(false);
@@ -142,7 +144,7 @@ export function TreeToolbar({
           <input
             type="text"
             value={query}
-            placeholder="Поиск по имени или ID"
+            placeholder={t("search")}
             autoComplete="off"
             aria-label="Поиск партнёра"
             onChange={(event) => {
@@ -245,7 +247,7 @@ export function TreeToolbar({
       >
         <RotateCcw size={17} strokeWidth={1.8} />
 
-        <span className="hidden sm:inline">Моё дерево</span>
+        <span className="hidden sm:inline">{t("myTree")}</span>
       </button>
     </div>
   );

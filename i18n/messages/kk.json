@@ -92,6 +92,11 @@
   "sponsorNotFound": "Серіктестер табылмады",
   "sponsorClear": "Демеушіні өзгерту",
   "office": {
+    "topbar": {
+      "balance": "Баланс",
+      "settings": "Баптаулар",
+      "exit": "Шығу"
+    },
     "navigation": {
       "menu": "Мәзір",
       "expectedPayouts": "Күтілетін төлемдер",
@@ -118,6 +123,21 @@
       "emptyDescription": "Аккаунтыңызға қатысты маңызды хабарландырулар осы жерде көрсетіледі.",
       "end": "Барлық хабарландырулар жүктелді"
     },
+    "tree": {
+      "title": "Ағаш",
+      "description": "Серіктестердің бинарлық құрылымын басқару",
+      "search": "Аты, ID немесе телефон нөмірі бойынша іздеу",
+      "myTree": "Менің ағашым",
+      "leftBranch": "Сол жақ тармақ",
+      "rightBranch": "Оң жақ тармақ",
+      "status": "Статус",
+      "sponsor": "Спонсор ID",
+      "regDate": "Тіркелген күні",
+      "close": "Жабу",
+      "loadTreeError": "Ағашты жүктеу мүмкін болмады",
+      "notFound": "Ағаш табылмады",
+      "noData": "Ағашты көрсету үшін мәліметтер жоқ."
+    },
     "status": {
       "title": "Мәртебе",
       "description": "Келесі мәртебелерге жету талаптарының орындалуын бақылаңыз.",
@@ -138,16 +158,31 @@
       "currentGoal": "Ағымдағы мақсат",
       "locked": "Жабық",
       "ranks": {
-        "partner": "Partner",
-        "leader": "Leader",
-        "bronze": "Bronze",
-        "silver": "Silver",
-        "gold": "Gold",
-        "platinum": "Platinum",
-        "ruby": "Ruby",
-        "emerald": "Emerald",
-        "brilliant": "Brilliant",
-        "prime": "Prime"
+        "partner": "Серіктес",
+        "leader": "Көшбасшы",
+        "bronze": "Қола",
+        "silver": "Күміс",
+        "gold": "Алтын",
+        "platinum": "Платина",
+        "ruby": "Рубин", 
+        "emerald": "Изумруд",
+        "brilliant": "Бриллиант",
+        "prime": "Прайм"
+      }
+    },
+    "settings": {
+      "title": "Баптаулар",
+      "description": "Аккаунт қауіпсіздігін басқару",
+      "password": {
+        "title": "Құпия сөзді өзгерту",
+        "description": "Ағымдағы құпия сөзді енгізіп, аккаунтыңыз үшін жаңа құпия сөз орнатыңыз.",
+        "current": "Ағымдағы құпия сөз",
+        "currentPlaceholder": "Ағымдағы құпия сөзді енгізіңіз",
+        "new": "Жаңа құпия сөз",
+        "newPlaceholder": "Жаңа құпия сөзді енгізіңіз",
+        "repeat": "Жаңа құпия сөзді растаңыз",
+        "repeatPlaceholder": "Жаңа құпия сөзді қайталаңыз",
+        "change": "Құпия сөзді өзгерту"
       }
     }
   }

@@ -400,80 +400,89 @@ function StatusCard({
         {/* Status / accordion */}
         <div
           className="
-    flex
-    shrink-0
-    items-center
-    justify-end
-    gap-2
-  "
+          grid
+          w-[76px]
+          shrink-0
+          grid-cols-[32px_36px]
+          items-center
+          gap-2
+          justify-self-end
+        "
         >
-          {achieved && (
-            <div
-              className="
-        flex size-8
-        shrink-0
-        items-center
-        justify-center
-        rounded-full
-        bg-brand-teal
-        text-white
-      "
-            >
-              <Check size={17} strokeWidth={2.2} />
-            </div>
-          )}
+          {/* Status state */}
+          <div
+            className="
+            flex size-8
+            shrink-0
+            items-center
+            justify-center
+          "
+          >
+            {achieved && (
+              <div
+                className="
+                flex size-8
+                items-center
+                justify-center
+                rounded-full
+                bg-brand-teal
+                text-white
+              "
+              >
+                <Check size={17} strokeWidth={2.2} />
+              </div>
+            )}
 
-          {current && (
-            <div
-              className="
-        size-8
-        shrink-0
-        rounded-full
-        border-2
-        border-brand-action/30
-        bg-background
-      "
-            />
-          )}
+            {current && (
+              <div
+                className="
+                size-8
+                rounded-full
+                border-2
+                border-brand-action/30
+                bg-background
+              "
+              />
+            )}
 
-          {locked && (
-            <div
-              className="
-        flex size-8
-        shrink-0
-        items-center
-        justify-center
-        rounded-full
-        bg-default-100
-        text-default-400
-      "
-            >
-              <LockKeyhole size={16} strokeWidth={1.8} />
-            </div>
-          )}
+            {locked && (
+              <div
+                className="
+                flex size-8
+                items-center
+                justify-center
+                rounded-full
+                bg-default-100
+                text-default-400
+              "
+              >
+                <LockKeyhole size={16} strokeWidth={1.8} />
+              </div>
+            )}
+          </div>
 
-          {!locked && hasPartners && (
+          {/* Accordion slot */}
+          {!locked && hasPartners ? (
             <button
               type="button"
               aria-label={t(isOpen ? 'collapsePartners' : 'expandPartners')}
               aria-expanded={isOpen}
               onClick={onToggle}
               className="
-          inline-flex size-9
-          shrink-0
-          items-center
-          justify-center
-          rounded-lg
-          text-default-500
-          transition-colors
+              inline-flex size-9
+              items-center
+              justify-center
+              rounded-lg
+              text-default-500
+              transition-colors
 
-          hover:bg-brand-action-soft
-          hover:text-brand-action
+              hover:bg-brand-action-soft
+              hover:text-brand-action
 
-          focus-visible:outline-none
-          focus-visible:ring-2
-          focus-visible:ring-brand-action
-        "
+              focus-visible:outline-none
+              focus-visible:ring-2
+              focus-visible:ring-brand-action
+            "
             >
               <ChevronDown
                 size={19}
@@ -481,11 +490,16 @@ function StatusCard({
                 className={[
                   'transition-transform',
                   'duration-200',
-
                   isOpen ? 'rotate-180' : '',
                 ].join(' ')}
               />
             </button>
+          ) : (
+            /*
+             * Reserve the same space so that
+             * all status indicators stay aligned.
+             */
+            <span aria-hidden="true" className="size-9" />
           )}
         </div>
       </div>
